@@ -1,870 +1,825 @@
-# RV Day 2 – Introduction to ABI and Basic Verification Flow
+# Day 2 – Introduction to ABI and Basic Verification Flow
 
-**Learning Area:** RISC-V ISA, Application Binary Interface (ABI), Assembly Programming and Verification  
-**Topics:** ABI, Function Calls, Memory Allocation and Icarus Verilog
+## Overview
+
+**Course:** RISC-V System Design  
+**Main Topic:** Introduction to ABI and Basic Verification Flow
+
+### Topics Covered
+
+- SK1 – Application Binary Interface (ABI)
+  1. Introduction to Application Binary Interface
+  2. Memory Allocation for Double Words
+  3. Load, Add and Store Instructions With Example
+  4. Concluding 32 Registers and Their Respective ABI Names
+
+- SK2 – Lab Work Using ABI Function Calls
+  1. Study New Algorithm for Sum 1 to N Using Assembly
+  2. Review Assembly Function Call
+  3. Simulate New C Program With Function Call
+
+- SK3 – Basic Verification Flow Using Icarus Verilog
+  1. Lab to Run C Program on RISC-V CPU
 
 ---
 
-# 1. Introduction to Application Binary Interface (ABI)
+# SK1 – Application Binary Interface (ABI)
 
-## 1.1 Objective
+## 1. Introduction to Application Binary Interface
 
-To understand the Application Binary Interface (ABI), its role in software and hardware communication, and how it defines function calling conventions, registers, memory usage and data representation.
+ABI stands for **Application Binary Interface**.
 
-## 1.2 What is ABI?
-
-ABI stands for Application Binary Interface.
-
-It defines the rules that allow compiled programs and different software components to interact with each other at the binary level.
+It defines the rules that allow compiled programs and functions to communicate with each other.
 
 ABI specifies:
+- How function arguments are passed.
+- How return values are provided.
+- How registers are used.
+- How the stack is managed.
+- How functions call other functions.
+- How data is arranged in memory.
 
-- Function calling conventions.
-- Register usage.
-- Memory layout.
-- Stack management.
-- Data type sizes and alignment.
-- How function arguments and return values are passed.
-
-The ABI provides a standard interface between compiled software components and the execution environment.
-
-## 1.3 Difference Between ISA and ABI
+### Difference Between ISA and ABI
 
 | ISA | ABI |
 |---|---|
 | Instruction Set Architecture | Application Binary Interface |
-| Defines processor instructions | Defines binary-level software conventions |
-| Specifies registers and instructions | Specifies register usage and function calls |
-| Defines hardware-software interface | Defines software component interaction |
+| Defines processor instructions | Defines software-function interaction rules |
+| Includes instructions such as ADD, SUB and LOAD | Defines argument registers, return registers and stack rules |
+| Connects software instructions with processor hardware | Allows compiled software components to interact |
 
-## 1.4 Importance of ABI
+## 2. Memory Allocation for Double Words
 
-ABI is important because:
+A double word in a 64-bit RISC-V system contains 64 bits.
 
-1. It allows functions to communicate correctly.
-2. It defines how arguments are passed.
-3. It specifies where return values are stored.
-4. It defines which registers must be preserved.
-5. It helps different compiled software components work together.
+### Data Size Representation
 
-## 1.5 RISC-V ABI Calling Convention
+| Data Unit | Size |
+|---|---:|
+| Bit | 1 bit |
+| Byte | 8 bits |
+| Halfword | 16 bits |
+| Word | 32 bits |
+| Double Word | 64 bits |
 
-The RISC-V ABI defines the usage of processor registers during function calls.
+A 64-bit double word occupies 8 bytes in memory.
 
-Important register groups:
+RISC-V uses byte-addressable memory, which means every byte has its own memory address.
+
+### Memory Alignment
+
+For a naturally aligned double-word access, the memory address should be divisible by 8.
+
+### Load Instructions
+
+| Instruction | Description |
+|---|---|
+| LB | Load Byte |
+| LH | Load Halfword |
+| LW | Load Word |
+| LD | Load Double Word |
+
+### Store Instructions
+
+| Instruction | Description |
+|---|---|
+| SB | Store Byte |
+| SH | Store Halfword |
+| SW | Store Word |
+| SD | Store Double Word |
+
+**Note:** LD and SD are RV64 instructions. The RV32I architecture uses 32-bit registers and does not provide the RV64 LD and SD instructions.
+
+## 3. Load, Add and Store Instructions With Example
+
+RISC-V assembly instructions can perform arithmetic operations and transfer data between registers and memory.
+
+### Example: Addition of Two Numbers
+
+```asm
+.section .text
+.globl main
+
+main:
+    li t0, 10
+    li t1, 20
+
+    add t2, t0, t1
+
+    ret
+```
+
+### Explanation
+
+1. `li t0, 10` loads 10 into register t0.
+2. `li t1, 20` loads 20 into register t1.
+3. `add t2, t0, t1` adds the values in t0 and t1.
+4. The result 30 is stored in t2.
+5. `ret` returns from the function.
+
+### Load and Store Example
+
+```asm
+ld t0, 0(a0)
+ld t1, 8(a0)
+
+add t2, t0, t1
+
+sd t2, 16(a0)
+```
+
+### Explanation
+
+- `ld` loads double-word data from memory.
+- `add` performs addition.
+- `sd` stores the result back into memory.
+
+This example demonstrates memory access and arithmetic operations using RV64 instructions.
+
+## 4. Concluding 32 Registers and Their Respective ABI Names
+
+RISC-V provides 32 integer registers, numbered from x0 to x31.
+
+Each register has an ABI name and a specific purpose.
+
+### RISC-V Register Table
 
 | Register | ABI Name | Purpose |
 |---|---|---|
-| x0 | zero | Constant zero |
+| x0 | zero | Always contains zero |
 | x1 | ra | Return address |
 | x2 | sp | Stack pointer |
 | x3 | gp | Global pointer |
 | x4 | tp | Thread pointer |
-| x5–x7 | t0–t2 | Temporary registers |
-| x8–x9 | s0–s1 | Saved registers |
-| x10–x17 | a0–a7 | Function arguments |
-| x18–x27 | s2–s11 | Saved registers |
-| x28–x31 | t3–t6 | Temporary registers |
+| x5 | t0 | Temporary register |
+| x6 | t1 | Temporary register |
+| x7 | t2 | Temporary register |
+| x8 | s0 / fp | Saved register / frame pointer |
+| x9 | s1 | Saved register |
+| x10 | a0 | Function argument / return value |
+| x11 | a1 | Function argument / return value |
+| x12 | a2 | Function argument |
+| x13 | a3 | Function argument |
+| x14 | a4 | Function argument |
+| x15 | a5 | Function argument |
+| x16 | a6 | Function argument |
+| x17 | a7 | Function argument |
+| x18 | s2 | Saved register |
+| x19 | s3 | Saved register |
+| x20 | s4 | Saved register |
+| x21 | s5 | Saved register |
+| x22 | s6 | Saved register |
+| x23 | s7 | Saved register |
+| x24 | s8 | Saved register |
+| x25 | s9 | Saved register |
+| x26 | s10 | Saved register |
+| x27 | s11 | Saved register |
+| x28 | t3 | Temporary register |
+| x29 | t4 | Temporary register |
+| x30 | t5 | Temporary register |
+| x31 | t6 | Temporary register |
 
-## 1.6 Function Calling Convention
+### Register Categories
 
-In RISC-V:
+- `zero`: Constant-zero register.
+- `ra`: Return address register.
+- `sp`: Stack pointer.
+- `gp`: Global pointer.
+- `tp`: Thread pointer.
+- `t0–t6`: Temporary registers.
+- `s0–s11`: Saved registers.
+- `a0–a7`: Function argument registers.
 
-- a0–a7 are used for function arguments.
-- a0 and a1 are used for return values.
-- ra stores the return address.
-- sp points to the stack.
-- Saved registers must be restored by the function that uses them.
-- Temporary registers do not need to be preserved by the called function.
+### Caller-Saved and Callee-Saved Registers
 
-## 1.7 What I Learned
+**Caller-saved registers:**
+- a0–a7
+- t0–t6
+- ra
 
-- Understood the meaning of ABI.
-- Learned the difference between ABI and ISA.
-- Understood function calling conventions.
-- Learned the role of argument and return registers.
-- Understood the importance of ABI in software execution.
+**Callee-saved registers:**
+- s0–s11
+- sp
 
----
-
-# 2. Memory Allocation for Double Words
-
-## 2.1 Objective
-
-To understand how double-word data is stored and accessed in RISC-V memory.
-
-## 2.2 Introduction
-
-Memory allocation is the process of assigning memory locations to store data.
-
-In RISC-V, memory is byte-addressable. This means each memory address identifies one byte.
-
-A double word in RV64 represents 64 bits or 8 bytes.
-
-## 2.3 Memory Units
-
-| Unit | Size |
-|---|---|
-| Bit | 1 binary digit |
-| Byte | 8 bits |
-| Halfword | 2 bytes |
-| Word | 4 bytes |
-| Double Word | 8 bytes |
-
-## 2.4 Double-Word Memory Allocation
-
-A 64-bit double word occupies 8 consecutive byte addresses.
-
-Example:
-
-Assume a double word is stored starting at address 1000.
-
-| Memory Address | Data |
-|---|---|
-| 1000 | Byte 0 |
-| 1001 | Byte 1 |
-| 1002 | Byte 2 |
-| 1003 | Byte 3 |
-| 1004 | Byte 4 |
-| 1005 | Byte 5 |
-| 1006 | Byte 6 |
-| 1007 | Byte 7 |
-
-Total memory occupied = 8 bytes.
-
-## 2.5 Memory Alignment
-
-Memory alignment means storing data at addresses that satisfy the alignment requirements of the data type or processor access.
-
-For naturally aligned double-word access, the address is divisible by 8.
-
-Examples:
-
-- 1000 – Aligned
-- 1008 – Aligned
-- 1016 – Aligned
-- 1004 – Not naturally aligned
-
-The RISC-V execution environment determines how misaligned accesses are handled.
-
-## 2.6 Load and Store Operations
-
-RISC-V uses load and store instructions to transfer data between memory and registers.
-
-Important RV64 instructions:
-
-| Instruction | Purpose |
-|---|---|
-| LD | Load Double Word |
-| SD | Store Double Word |
-| LW | Load Word |
-| SW | Store Word |
-| LB | Load Byte |
-| SB | Store Byte |
-
-## 2.7 Example
-
-```assembly
-.section .data
-
-value:
-    .dword 100
-
-.section .text
-.globl main
-
-main:
-    la t0, value
-    ld t1, 0(t0)
-
-    ret
-```
-
-Explanation:
-
-- `.section .data` defines the data section.
-- `.dword 100` reserves and initializes an 8-byte value.
-- `la t0, value` loads the address of the variable.
-- `ld t1, 0(t0)` loads the double word into register t1.
-- `ret` returns from the function.
-
-## 2.8 Important Concepts
-
-- RISC-V memory is byte-addressable.
-- A double word contains 64 bits.
-- A double word occupies 8 bytes.
-- LD loads a double word from memory.
-- SD stores a double word into memory.
-- Natural alignment for a double word is 8 bytes.
-
-## 2.9 What I Learned
-
-- Understood byte-addressable memory.
-- Learned the concept of double-word allocation.
-- Understood memory alignment.
-- Learned the difference between word and double-word operations.
-- Practiced LD and SD instructions.
+The callee must preserve the values of callee-saved registers that it uses. The stack pointer must also follow the ABI alignment requirements.
 
 ---
 
-# 3. Load, Add and Store Instructions with Example
+# SK2 – Lab Work Using ABI Function Calls
 
-## 3.1 Objective
-
-To understand how RISC-V load, arithmetic and store instructions work together to perform operations on memory data.
-
-## 3.2 Introduction
-
-RISC-V follows a Load-Store architecture.
-
-This means arithmetic operations generally operate on values stored in registers.
-
-Data must first be loaded from memory into registers. After performing the required operation, the result can be stored back into memory.
-
-## 3.3 Important Instructions
-
-| Instruction | Description |
-|---|---|
-| LD | Load Double Word |
-| SD | Store Double Word |
-| LW | Load Word |
-| SW | Store Word |
-| ADD | Add two registers |
-| ADDI | Add an immediate value |
-| SUB | Subtract two registers |
-
-## 3.4 Example: Add Two Numbers
-
-Assume two values are stored in memory:
-
-```text
-A = 10
-B = 20
-```
-
-The objective is to calculate:
-
-```text
-C = A + B
-```
-
-## 3.5 RISC-V Assembly Program
-
-```assembly
-.section .data
-
-A:
-    .dword 10
-
-B:
-    .dword 20
-
-C:
-    .dword 0
-
-.section .text
-.globl main
-
-main:
-    la t0, A
-    ld t1, 0(t0)
-
-    la t0, B
-    ld t2, 0(t0)
-
-    add t3, t1, t2
-
-    la t0, C
-    sd t3, 0(t0)
-
-    ret
-```
-
-## 3.6 Instruction Explanation
-
-| Instruction | Explanation |
-|---|---|
-| `la t0, A` | Loads the address of A |
-| `ld t1, 0(t0)` | Loads A into t1 |
-| `la t0, B` | Loads the address of B |
-| `ld t2, 0(t0)` | Loads B into t2 |
-| `add t3, t1, t2` | Adds both values |
-| `la t0, C` | Loads the address of C |
-| `sd t3, 0(t0)` | Stores the result in C |
-
-## 3.7 Expected Result
-
-```text
-A = 10
-B = 20
-C = 30
-```
-
-## 3.8 Load-Store Execution Flow
-
-```text
-       Memory
-          |
-          v
-     Load (LD)
-          |
-          v
-       Registers
-          |
-          v
-     Addition (ADD)
-          |
-          v
-       Registers
-          |
-          v
-     Store (SD)
-          |
-          v
-       Memory
-```
-
-## 3.9 What I Learned
-
-- Understood the Load-Store architecture.
-- Learned how to load data from memory.
-- Practiced addition using the ADD instruction.
-- Learned how to store results into memory.
-- Understood the relationship between registers and memory.
-
----
-
-# 4. Concluding 32 Registers and Their Respective ABI Names
-
-## 4.1 Objective
-
-To understand all 32 RISC-V integer registers and their corresponding ABI names and purposes.
-
-## 4.2 Introduction
-
-RISC-V provides 32 general-purpose integer registers in its standard integer base architecture.
-
-They are identified as x0 to x31.
-
-The ABI assigns meaningful names to these registers to define their usage during program execution and function calls.
-
-## 4.3 Complete Register Table
-
-| Register | ABI Name | Purpose | Preserved Across Calls? |
-|---|---|---|---|
-| x0 | zero | Constant zero | Yes |
-| x1 | ra | Return address | No |
-| x2 | sp | Stack pointer | Yes |
-| x3 | gp | Global pointer | Unallocatable |
-| x4 | tp | Thread pointer | Unallocatable |
-| x5 | t0 | Temporary | No |
-| x6 | t1 | Temporary | No |
-| x7 | t2 | Temporary | No |
-| x8 | s0/fp | Saved register / frame pointer | Yes |
-| x9 | s1 | Saved register | Yes |
-| x10 | a0 | Argument / return value | No |
-| x11 | a1 | Argument / return value | No |
-| x12 | a2 | Argument | No |
-| x13 | a3 | Argument | No |
-| x14 | a4 | Argument | No |
-| x15 | a5 | Argument | No |
-| x16 | a6 | Argument | No |
-| x17 | a7 | Argument | No |
-| x18 | s2 | Saved register | Yes |
-| x19 | s3 | Saved register | Yes |
-| x20 | s4 | Saved register | Yes |
-| x21 | s5 | Saved register | Yes |
-| x22 | s6 | Saved register | Yes |
-| x23 | s7 | Saved register | Yes |
-| x24 | s8 | Saved register | Yes |
-| x25 | s9 | Saved register | Yes |
-| x26 | s10 | Saved register | Yes |
-| x27 | s11 | Saved register | Yes |
-| x28 | t3 | Temporary | No |
-| x29 | t4 | Temporary | No |
-| x30 | t5 | Temporary | No |
-| x31 | t6 | Temporary | No |
-
-## 4.4 Register Categories
-
-### Zero Register
-
-- x0 is called zero.
-- It always contains zero.
-- Writes to x0 are discarded.
-
-### Return Address Register
-
-- x1 is called ra.
-- It stores the return address for function calls.
-
-### Stack Pointer
-
-- x2 is called sp.
-- It points to the current stack position.
-- The stack generally grows toward lower memory addresses.
-
-### Argument Registers
-
-- a0–a7 are used for function arguments.
-- a0 and a1 are used for return values.
-
-### Temporary Registers
-
-- t0–t6 are temporary registers.
-- They do not need to be preserved across function calls.
-
-### Saved Registers
-
-- s0–s11 are saved registers.
-- A function that modifies them must restore their original values before returning.
-
-## 4.5 What I Learned
-
-- Learned all 32 RISC-V integer registers.
-- Understood their ABI names.
-- Learned argument and return-value registers.
-- Understood temporary and saved registers.
-- Learned the importance of register preservation.
-
----
-
-# 5. Lab Work Using ABI Function Calls
-
-## 5.1 Study New Algorithm for Sum 1 to N Using Assembly
+## 1. Study New Algorithm for Sum 1 to N Using Assembly
 
 ### Objective
 
-To understand how to calculate the sum of natural numbers from 1 to N using RISC-V assembly instructions and ABI conventions.
+To implement an assembly function for calculating the sum of numbers and call that function from a C program.
 
-### Mathematical Formula
-
-\[
-Sum = \frac{N(N+1)}{2}
-\]
-
-### Example
-
-If N = 5:
-
-\[
-Sum = 1+2+3+4+5=15
-\]
-
-### Algorithm
-
-1. Receive N in argument register a0.
-2. Initialize sum to zero.
-3. Initialize counter to one.
-4. Add the counter to the sum.
-5. Increment the counter.
-6. Repeat until the counter exceeds N.
-7. Return the sum in a0.
-
-### RISC-V Assembly Program
-
-```assembly
-.section .text
-.globl sum_to_n
-
-sum_to_n:
-    li t0, 1
-    li t1, 0
-
-loop:
-    bgt t0, a0, done
-
-    add t1, t1, t0
-    addi t0, t0, 1
-
-    j loop
-
-done:
-    mv a0, t1
-    ret
-```
-
-### Explanation
-
-| Instruction | Purpose |
-|---|---|
-| `li t0, 1` | Initializes counter |
-| `li t1, 0` | Initializes sum |
-| `bgt t0, a0, done` | Exits when counter exceeds N |
-| `add t1, t1, t0` | Adds counter to sum |
-| `addi t0, t0, 1` | Increments counter |
-| `j loop` | Repeats the loop |
-| `mv a0, t1` | Places result in return register |
-| `ret` | Returns to caller |
-
-### Expected Result
-
-For N = 5:
-
-```text
-Sum = 15
-```
-
-The function receives its argument in a0 and returns the result in a0.
-
-Note: This leaf function uses only caller-saved temporary registers, so it does not need to create a stack frame.
-
----
-
-## 5.2 Review Assembly Function Call
-
-### Objective
-
-To understand how a RISC-V function is called and how control returns to the calling function.
-
-### Introduction
-
-A function call allows a program to execute a separate block of instructions and return the result to the calling program.
-
-RISC-V uses the `JAL` and `JALR` instructions for function calls and returns.
-
-### Important Instructions
-
-| Instruction | Purpose |
-|---|---|
-| JAL | Jump and Link |
-| JALR | Jump and Link Register |
-| CALL | Assembler pseudo-instruction for function calls |
-| RET | Return from function |
-| MV | Move register value |
-| ADDI | Add immediate |
-
-### Function Calling Flow
-
-```text
-        Main Function
-             |
-             v
-       Pass Arguments
-             |
-             v
-       Function Call
-             |
-             v
-       Execute Function
-             |
-             v
-       Return Result
-             |
-             v
-        Main Function
-```
-
-### Example: Function Call in Assembly
-
-```assembly
-.section .text
-.globl main
-
-main:
-    li a0, 5
-
-    call sum_to_n
-
-    # Returned result is in a0
-
-    ret
-
-sum_to_n:
-    li t0, 1
-    li t1, 0
-
-loop:
-    bgt t0, a0, done
-    add t1, t1, t0
-    addi t0, t0, 1
-    j loop
-
-done:
-    mv a0, t1
-    ret
-```
-
-### Explanation
-
-1. Main loads 5 into a0.
-2. The call instruction transfers control to sum_to_n.
-3. The function calculates the sum.
-4. The result is returned in a0.
-5. Execution continues after the function call.
-
-### Important ABI Concepts
-
-- Arguments are passed using a0–a7.
-- Return values are passed using a0 and a1.
-- The return address is stored in ra.
-- Saved registers must be restored.
-- Stack pointer alignment must follow the ABI requirements.
-
-### What I Learned
-
-- Understood assembly function calls.
-- Learned how arguments are passed.
-- Understood how function results are returned.
-- Learned the purpose of JAL, JALR and RET.
-- Understood the role of ra.
-
----
-
-## 5.3 Simulate New C Program with Function Call
-
-### Objective
-
-To understand how a C program calls a separate function and how the function executes using the RISC-V ABI.
-
-### Introduction
-
-A C program can contain multiple functions.
-
-When one function calls another function, arguments are passed according to the ABI calling convention.
-
-The called function performs its operation and returns the result.
-
-### C Program
+### File 1: `1to9_custom.c`
 
 ```c
 #include <stdio.h>
 
-int sum_to_n(int n)
-{
-    int sum = 0;
-
-    for (int i = 1; i <= n; i++)
-    {
-        sum += i;
-    }
-
-    return sum;
-}
+extern int load(int x, int y);
 
 int main()
 {
-    int n = 5;
+    int result = 0;
+    int count = 9;
 
-    int result = sum_to_n(n);
+    result = load(0x0, count + 1);
 
-    printf("Sum of first %d natural numbers = %d\n", n, result);
+    printf("Sum of number from 1 to %d is %d\n", count, result);
 
     return 0;
 }
 ```
 
-### Expected Output
+### Explanation
+
+- `#include <stdio.h>` includes the standard input/output library.
+- `extern int load(int x, int y);` declares the assembly function.
+- `count = 9` sets the input number.
+- `load(0x0, count + 1)` calls the assembly function with two arguments.
+- The returned result is stored in `result`.
+- `printf()` displays the final sum.
+
+## 2. Assembly Program – `load.s`
+
+```asm
+.section .text
+.global load
+.type load, @function
+
+load:
+    add a4, a0, zero
+    add a2, a0, a1
+    add a3, a0, zero
+
+loop:
+    add a4, a3, a4
+    addi a3, a3, 1
+    blt a3, a2, loop
+
+    add a0, a4, zero
+    ret
+```
+
+### Explanation of the Assembly Instructions
+
+| Instruction | Description |
+|---|---|
+| ADD | Adds two register values |
+| ADDI | Adds an immediate value |
+| BLT | Branches if the first register is less than the second |
+| RET | Returns from a function |
+| ZERO | Constant-zero register |
+
+### Working of the Algorithm
+
+1. The function receives two arguments through a0 and a1.
+2. The initial accumulator value is stored in a4.
+3. The loop adds the current counter value to the accumulator.
+4. The counter is incremented using ADDI.
+5. BLT checks the loop condition.
+6. The final result is moved into a0.
+7. RET returns the result to the calling C program.
+
+For the given input:
+
+- First argument = 0
+- Second argument = 10
+- The loop calculates 0 + 1 + 2 + ... + 9.
+- Final result = 45.
+
+Therefore, the program displays the sum of numbers from 1 to 9 as 45. Adding zero does not change the result.
+
+## 3. Review of Assembly Function Call
+
+The RISC-V ABI uses argument registers to pass values between functions.
+
+In the C program:
+
+```c
+result = load(0x0, count + 1);
+```
+
+The function receives:
+
+| Register | Value |
+|---|---|
+| a0 | First argument: 0 |
+| a1 | Second argument: 10 |
+| a0 | Return value: 45 |
+
+### Function Call Flow
 
 ```text
-Sum of first 5 natural numbers = 15
+C Program
+   |
+   v
+Call load(0, count + 1)
+   |
+   v
+Arguments passed through a0 and a1
+   |
+   v
+Assembly Function: load.s
+   |
+   v
+Loop and Addition
+   |
+   v
+Result stored in a0
+   |
+   v
+Return to C Program
+   |
+   v
+Print the Result
 ```
 
-### Compilation for RISC-V
+## 4. Compile the C and Assembly Programs
+
+The screenshots show the following RV64 compilation command:
 
 ```bash
-riscv64-unknown-elf-gcc -O0 -march=rv64imac -mabi=lp64 -o sum_function.elf sum_function.c
+riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o 1to9_custom.o 1to9_custom.c load.s
 ```
 
-### Generate Assembly Code
+### Command Explanation
+
+- `riscv64-unknown-elf-gcc`: RISC-V GCC cross-compiler.
+- `-Ofast`: Enables aggressive compiler optimizations.
+- `-mabi=lp64`: Uses the LP64 ABI.
+- `-march=rv64i`: Targets the RV64I instruction set.
+- `-o 1to9_custom.o`: Specifies the output filename.
+- `1to9_custom.c`: C source file.
+- `load.s`: Assembly source file.
+
+## 5. Run the Program Using Spike
+
+Command:
 
 ```bash
-riscv64-unknown-elf-gcc -O0 -march=rv64imac -mabi=lp64 -S sum_function.c -o sum_function.s
+spike pk 1to9_custom.o
 ```
 
-### View Disassembly
+### Observed Output
+
+```text
+bbl loader
+Sum of number from 1 to 9 is 45
+```
+
+### Result
+
+The C program successfully called the assembly function. The assembly function calculated the sum, returned the result through a0, and the C program displayed 45.
+
+## 6. Disassemble the Program
+
+To inspect the generated RISC-V instructions:
 
 ```bash
-riscv64-unknown-elf-objdump -d -S sum_function.elf
+riscv64-unknown-elf-objdump -d 1to9_custom.o
 ```
 
-### Simulation
-
-For a compatible Linux-style executable and Proxy Kernel:
+To view the disassembly page by page:
 
 ```bash
-spike pk sum_function.elf
+riscv64-unknown-elf-objdump -d 1to9_custom.o | less
 ```
 
-### Observations
+Press `q` to exit the `less` viewer.
 
-During compilation and simulation, observe:
+### Purpose of Disassembly
 
-- How the main function calls sum_to_n.
-- How the argument is passed.
-- How the return address is handled.
-- How the result is returned.
-- How the program produces the final output.
-
-The actual assembly instructions depend on compiler version and optimization level.
-
-### What I Learned
-
-- Learned how to create and call functions in C.
-- Understood ABI-based argument passing.
-- Learned how functions return values.
-- Explored compiler-generated assembly.
-- Understood the relationship between C functions and RISC-V instructions.
+- Understand compiler-generated instructions.
+- Inspect function calls.
+- Observe register usage.
+- Understand how C code is translated into RISC-V instructions.
 
 ---
 
-# 6. Basic Verification Flow Using Icarus Verilog
+# SK3 – Basic Verification Flow Using Icarus Verilog
 
-## 6.1 Lab to Run C Program on RISC-V CPU
+## 1. Introduction to Basic Verification Flow
 
-### Objective
+Verification is used to check whether a processor design behaves as expected.
 
-To understand the basic verification flow of a RISC-V CPU using Verilog simulation and Icarus Verilog.
-
-### Introduction
-
-Icarus Verilog is an open-source Verilog HDL simulator.
-
-It is used to compile and simulate Verilog hardware designs.
-
-In a RISC-V verification environment, a processor can be implemented using Verilog RTL. A testbench is used to verify the processor's behavior.
-
-Icarus Verilog simulates the hardware design; it does not directly execute a normal C program.
-
-The C program must first be compiled into RISC-V machine code, and the CPU verification environment must provide a way to load and execute those instructions.
-
-### What is Verification?
-
-Verification is the process of checking whether a hardware design behaves according to its specifications.
-
-It helps identify design errors before implementing hardware physically.
-
-### Basic Verification Flow
-
-```text
-       C Source Program
-              |
-              v
-      RISC-V GCC Compiler
-              |
-              v
-       RISC-V Machine Code
-              |
-              v
-       Instruction Memory
-              |
-              v
-       RISC-V CPU RTL
-              |
-              v
-        Verilog Testbench
-              |
-              v
-       Icarus Verilog
-              |
-              v
-       Simulation Results
-              |
-              v
-       Waveform Analysis
-```
+In this lab, the PicoRV32 RISC-V processor core is used with a Verilog testbench.
 
 ### Tools Used
 
 | Tool | Purpose |
 |---|---|
-| RISC-V GCC | Compiles C programs |
-| Verilog | Hardware description language |
-| Icarus Verilog | RTL simulation |
-| VVP | Executes compiled simulation |
-| GTKWave | Displays simulation waveforms |
+| RISC-V GCC | Compiles C and assembly programs |
+| GNU objcopy | Converts executable data into another format |
+| Python | Converts generated hexadecimal data |
+| Icarus Verilog | Compiles Verilog modules |
+| VVP | Runs Verilog simulations |
+| GTKWave | Displays waveform files |
 
+## 2. Course Lab Directory
 
-### Expected Observations
+The screenshots show the course repository:
 
-After a successful simulation:
+```bash
+riscv_workshop_collaterals
+```
 
-- The Verilog design should compile.
-- The testbench should execute.
-- Simulation messages should be generated.
-- Waveforms can be inspected if VCD dumping is enabled.
-- The processor behavior can be compared against expected results.
+Navigate to its lab directory:
 
-The exact commands for loading the compiled C program into the RISC-V CPU depend on the RTL core, memory model, testbench and course-provided verification setup.
+```bash
+cd ~/riscv_workshop_collaterals/labs
+```
 
-### What I Learned
+List the available files:
 
-- Understood the purpose of Icarus Verilog.
-- Learned the difference between software compilation and hardware simulation.
-- Understood the role of RTL and testbenches.
-- Learned the basic Verilog compilation and simulation flow.
-- Explored waveform analysis using GTKWave.
-- Understood how a RISC-V CPU can be verified using simulation.
+```bash
+ls -ltr
+```
 
----
+### Important Files Observed
 
-# 7. Important Commands Summary
-
-| Command | Purpose |
+| File | Purpose |
 |---|---|
-| `riscv64-unknown-elf-gcc --version` | Check RISC-V compiler |
-| `riscv64-unknown-elf-gcc -S program.c` | Generate assembly |
-| `riscv64-unknown-elf-gcc -c program.c` | Generate object file |
-| `riscv64-unknown-elf-objdump -d program.elf` | Disassemble executable |
-| `spike --help` | Check Spike options |
-| `iverilog -V` | Check Icarus Verilog |
-| `vvp -V` | Check VVP simulator |
-| `gtkwave --version` | Check GTKWave |
+| `testbench.v` | Verilog testbench |
+| `syscalls.c` | System-call support |
+| `start.s` | Startup assembly |
+| `start.ld` | Startup linker script |
+| `rv32im.sh` | Build and simulation script |
+| `riscv.ld` | Linker script |
+| `picorv32.v` | PicoRV32 processor RTL |
+| `load.s` | Assembly function |
+| `hex8tohex32.py` | Hexadecimal conversion script |
+| `hello.c` | Example C program |
+| `1to9_custom.c` | Custom C program |
+| `firmware.elf` | Compiled firmware |
+| `firmware.hex` | Hexadecimal firmware |
+| `firmware32.hex` | 32-bit hexadecimal memory data |
+| `testbench.vvp` | Compiled simulation |
+
+## 3. Understanding the PicoRV32 Processor
+
+PicoRV32 is a small RISC-V processor core written in Verilog.
+
+It can be integrated into hardware designs and simulated using a Verilog testbench.
+
+The lab uses:
+- PicoRV32 processor RTL.
+- A testbench.
+- A clock signal.
+- A reset signal.
+- Instruction and data memory.
+- Firmware generated from the C and assembly programs.
+
+## 4. Understanding the Testbench
+
+The screenshots show portions of the `testbench.v` source code.
+
+### Testbench Code – Visible Portion
+
+```verilog
+`timescale 1 ns / 1 ps
+
+`undef VERBOSE_MEM
+`undef WRITE_VCD
+`undef MEM8BIT
+
+module testbench;
+
+    reg clk = 1;
+    reg resetn = 0;
+    wire trap;
+
+    always #5 clk = ~clk;
+
+    initial begin
+        repeat (100) @(posedge clk);
+        resetn <= 1;
+    end
+
+    wire mem_valid;
+    wire mem_instr;
+    reg mem_ready;
+
+    wire [31:0] mem_addr;
+    wire [31:0] mem_wdata;
+    wire [3:0] mem_wstrb;
+    reg [31:0] mem_rdata;
+
+    picorv32 #(
+        .COMPRESSED_ISA(1)
+    ) uut (
+        .clk(clk),
+        .resetn(resetn),
+        .trap(trap),
+        .mem_valid(mem_valid),
+        .mem_instr(mem_instr),
+        .mem_ready(mem_ready),
+        .mem_addr(mem_addr),
+        .mem_wdata(mem_wdata),
+        .mem_wstrb(mem_wstrb),
+        .mem_rdata(mem_rdata)
+    );
+
+    localparam MEM_SIZE = 4*1024*1024;
+
+`ifdef MEM8BIT
+    reg [7:0] memory [0:MEM_SIZE-1];
+    initial $readmemh("firmware.hex", memory);
+`else
+    reg [31:0] memory [0:MEM_SIZE/4-1];
+    initial $readmemh("firmware32.hex", memory);
+`endif
+
+endmodule
+```
+
+**Note:** This is an educational excerpt based on the visible portion of the screenshot. It is not the complete original testbench. The actual course `testbench.v` includes additional memory-handling and processor-control logic.
+
+### Testbench Explanation
+
+**Clock Generation**
+
+```verilog
+always #5 clk = ~clk;
+```
+
+This generates a clock signal that changes every 5 ns.
+
+**Reset Control**
+
+```verilog
+initial begin
+    repeat (100) @(posedge clk);
+    resetn <= 1;
+end
+```
+
+The processor is held in reset initially. The reset signal is released after 100 positive clock edges.
+
+**Processor Instantiation**
+
+```verilog
+picorv32 #(
+    .COMPRESSED_ISA(1)
+) uut (
+    .clk(clk),
+    .resetn(resetn),
+    .trap(trap)
+);
+```
+
+This instantiates the PicoRV32 processor.
+
+**Memory Signals**
+
+- `mem_addr`: Memory address.
+- `mem_wdata`: Data written to memory.
+- `mem_rdata`: Data read from memory.
+- `mem_valid`: Indicates a valid memory request.
+- `mem_ready`: Indicates that memory is ready.
+- `mem_wstrb`: Write strobe signals.
+- `trap`: Indicates a processor trap condition.
+
+**Firmware Loading**
+
+```verilog
+initial $readmemh("firmware32.hex", memory);
+```
+
+This loads the hexadecimal firmware data into the memory array.
+
+## 5. RV32IM Build and Simulation Flow
+
+The PicoRV32 lab uses an RV32IM target, which is different from the earlier RV64 Spike experiment.
+
+The screenshots show the following commands as part of the course build process.
+
+### Compile the C Program
+
+```bash
+riscv64-unknown-elf-gcc -c -mabi=ilp32 -march=rv32im -o 1to9_custom.o 1to9_custom.c
+```
+
+### Compile the Assembly Program
+
+```bash
+riscv64-unknown-elf-gcc -c -mabi=ilp32 -march=rv32im -o load.o load.s
+```
+
+### Compile the System-Call Support File
+
+```bash
+riscv64-unknown-elf-gcc -c -mabi=ilp32 -march=rv32im -o syscalls.o syscalls.c
+```
+
+### Link the Firmware
+
+```bash
+riscv64-unknown-elf-gcc -mabi=ilp32 -march=rv32im -Wall -Wextra -Wl,--gc-sections -o firmware.elf load.o 1to9_custom.o syscalls.o -T riscv.ld -lstdc++
+```
+
+### Build the Startup Program
+
+```bash
+riscv64-unknown-elf-gcc -mabi=ilp32 -march=rv32im -nostdlib -o start.elf start.s -T start.ld -lstdc++
+```
+
+### Convert the Firmware
+
+```bash
+riscv64-unknown-elf-objcopy -O verilog start.elf start.tmp
+```
+
+The build script also generates firmware data and combines the required hexadecimal files.
+
+### Convert 8-Bit Hex Data to 32-Bit Hex Data
+
+```bash
+python3 hex8tohex32.py firmware.hex > firmware32.hex
+```
+
+This converts the hexadecimal memory representation into the 32-bit format expected by the testbench configuration.
+
+## 6. Compile and Run the Verilog Simulation
+
+### Compile Using Icarus Verilog
+
+```bash
+iverilog -o testbench.vvp testbench.v picorv32.v
+```
+
+This compiles the Verilog testbench and PicoRV32 processor RTL into a simulation executable.
+
+### Run the Simulation
+
+```bash
+vvp -N testbench.vvp
+```
+
+The VVP simulator executes the compiled testbench.
+
+### View Waveforms
+
+If waveform generation is enabled in the testbench:
+
+```bash
+gtkwave testbench.vcd
+```
+
+GTKWave can be used to inspect signals such as:
+- Clock.
+- Reset.
+- Memory address.
+- Memory data.
+- Processor trap.
+- Memory control signals.
+
+The waveform filename depends on the testbench configuration.
+
+## 7. Run the Complete Course Script
+
+The course provides a shell script called `rv32im.sh` to automate the build and simulation process.
+
+Navigate to the lab directory:
+
+```bash
+cd ~/riscv_workshop_collaterals/labs
+```
+
+Make the script executable:
+
+```bash
+chmod +x rv32im.sh
+```
+
+Run the script:
+
+```bash
+./rv32im.sh
+```
+
+### Overall Verification Flow
+
+```text
+C Program + Assembly Program
+           |
+           v
+      RISC-V GCC
+           |
+           v
+     Object Files
+           |
+           v
+      Linker Script
+           |
+           v
+      Firmware ELF
+           |
+           v
+   Firmware Conversion
+           |
+           v
+    firmware.hex
+           |
+           v
+  firmware32.hex
+           |
+           v
+     PicoRV32 RTL
+           |
+           v
+     Testbench.v
+           |
+           v
+     Icarus Verilog
+           |
+           v
+        VVP
+           |
+           v
+   Simulation Output
+```
+
+**Important:** The complete build script depends on the original course files, including the linker scripts, startup code, system-call support, and memory-conversion script. The commands above document the visible build flow; use the supplied course script for the complete execution.
+
+## 8. Observed Simulation Results
+
+### Spike Simulation
+
+The screenshot shows:
+
+```text
+bbl loader
+Sum of number from 1 to 9 is 45
+```
+
+### PicoRV32 Simulation
+
+The screenshots show output for modified input values, including:
+
+```text
+Sum of number from 1 to 3 is 6
+TRAP
+```
+
+Another run shows:
+
+```text
+Sum of number from 1 to 2 is 3
+TRAP
+```
+
+### Observation
+
+The output shows that the firmware reached the printing stage in these runs.
+
+The `TRAP` message indicates that the processor/testbench reached a trap condition. The trap behavior and expected termination should be checked against the original course testbench before treating it as a complete successful verification result.
 
 ---
 
-# 8. Tools and Technologies Used
+# Commands Summary
 
-- RISC-V ISA
-- Application Binary Interface (ABI)
-- C Programming
-- RISC-V Assembly Language
-- GNU GCC Cross Compiler
-- GNU Objdump
-- Spike Simulator
-- Verilog HDL
-- Icarus Verilog
-- VVP
-- GTKWave
-- Ubuntu Linux
+| Operation | Command |
+|---|---|
+| Navigate to lab directory | `cd ~/riscv_workshop_collaterals/labs` |
+| List files | `ls -ltr` |
+| Compile RV64 program | `riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o 1to9_custom.o 1to9_custom.c load.s` |
+| Run using Spike | `spike pk 1to9_custom.o` |
+| Disassemble | `riscv64-unknown-elf-objdump -d 1to9_custom.o` |
+| Make script executable | `chmod +x rv32im.sh` |
+| Run build script | `./rv32im.sh` |
+| Compile Verilog | `iverilog -o testbench.vvp testbench.v picorv32.v` |
+| Run simulation | `vvp -N testbench.vvp` |
+| View waveform | `gtkwave testbench.vcd` |
 
 ---
 
-# 9. Key Learning Outcomes
+# Learning Outcomes
 
-After studying Day 2, I learned:
+After completing Day 2, I learned:
 
-1. The meaning and importance of ABI.
+1. The meaning and importance of the Application Binary Interface.
 2. The difference between ISA and ABI.
-3. RISC-V function calling conventions.
-4. Memory allocation for double words.
-5. Memory alignment concepts.
-6. Load, Add and Store instructions.
-7. All 32 RISC-V registers and their ABI names.
-8. Function calls using RISC-V assembly.
-9. Passing arguments and returning values.
-10. Writing an assembly algorithm to calculate the sum from 1 to N.
-11. Understanding C function calls.
-12. Compiling and inspecting function-based RISC-V programs.
-13. Introduction to hardware verification.
-14. Basic Icarus Verilog compilation and simulation.
-15. Understanding RTL, testbenches and waveform analysis.
+3. How double-word memory operations work.
+4. How to identify the 32 RISC-V registers and their ABI names.
+5. How function arguments and return values are passed using registers.
+6. How to write a simple assembly function.
+7. How to call an assembly function from a C program.
+8. How to compile C and assembly programs using RISC-V GCC.
+9. How to run a RISC-V program using Spike.
+10. How to inspect generated instructions using objdump.
+11. The basic PicoRV32 processor architecture and testbench flow.
+12. How firmware is converted into hexadecimal memory data.
+13. How Icarus Verilog and VVP are used for processor simulation.
+
+# Conclusion
+
+Day 2 introduced the Application Binary Interface and its role in communication between software functions. I studied RISC-V registers, memory operations, and function-calling conventions.
+
+I implemented a C program that calls an assembly function to calculate the sum of numbers from 1 to 9. I compiled and executed the program using the RISC-V GCC toolchain and Spike simulator. I also explored disassembly using objdump.
+
+Finally, I studied the basic processor verification flow using the PicoRV32 processor, Icarus Verilog, and VVP. This helped me understand how a compiled RISC-V program can be converted into firmware and tested using processor RTL simulation.
 
 ---
-
-# 10. Conclusion
-
-Day 2 focused on understanding the Application Binary Interface and its role in RISC-V software execution.
-
-I explored memory allocation, double-word operations, load and store instructions, and all 32 general-purpose registers with their corresponding ABI names.
-
-I also studied how function calls work in RISC-V assembly and C programs, including argument passing and return values.
-
-Finally, I learned the fundamentals of hardware verification using Verilog and Icarus Verilog, including the role of RTL designs, testbenches and simulation.
-
-These concepts provide a foundation for understanding RISC-V software execution, assembly programming, processor architecture and hardware verification.
-
----
-
-
-
