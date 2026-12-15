@@ -1,7 +1,6 @@
 # RV Day 2 – Introduction to ABI and Basic Verification Flow
 
 **Learning Area:** RISC-V ISA, Application Binary Interface (ABI), Assembly Programming and Verification  
-**Day:** 02  
 **Topics:** ABI, Function Calls, Memory Allocation and Icarus Verilog
 
 ---
@@ -775,72 +774,6 @@ It helps identify design errors before implementing hardware physically.
 | VVP | Executes compiled simulation |
 | GTKWave | Displays simulation waveforms |
 
-### Check Icarus Verilog Installation
-
-```bash
-iverilog -V
-```
-
-### Check VVP Installation
-
-```bash
-vvp -V
-```
-
-### Check GTKWave Installation
-
-```bash
-gtkwave --version
-```
-
-### Compile a Verilog Design
-
-For a design file named `riscv_cpu.v` and a testbench named `testbench.v`:
-
-```bash
-iverilog -o simulation.out riscv_cpu.v testbench.v
-```
-
-### Run the Simulation
-
-```bash
-vvp simulation.out
-```
-
-### Generate a Waveform
-
-If the testbench includes VCD waveform dumping:
-
-```bash
-gtkwave dump.vcd
-```
-
-### Important Verification Concepts
-
-#### RTL Design
-
-RTL stands for Register Transfer Level.
-
-It describes how data moves between registers and how hardware operations are performed.
-
-#### Testbench
-
-A testbench is a Verilog module used to provide input signals and verify the output of a hardware design.
-
-#### Simulation
-
-Simulation checks the behavior of the design over time without requiring physical hardware.
-
-#### Waveform Analysis
-
-Waveforms help observe:
-
-- Clock signals.
-- Reset signals.
-- Instruction execution.
-- Register updates.
-- Memory operations.
-- Output signals.
 
 ### Expected Observations
 
@@ -933,25 +866,5 @@ These concepts provide a foundation for understanding RISC-V software execution,
 
 ---
 
-# 11. Practical Work and Screenshots
 
-The following screenshots can be added after performing the corresponding experiments:
 
-- ABI register table and notes.
-- Double-word memory allocation example.
-- Load, Add and Store assembly execution.
-- RISC-V register usage.
-- Assembly sum from 1 to N.
-- Function call and return execution.
-- C function compilation and output.
-- RISC-V disassembly.
-- Icarus Verilog installation.
-- Verilog compilation and simulation output.
-- GTKWave waveform.
-
----
-
-**Repository:** Chip-Design-RISC-V  
-**Documentation:** Day 2 – Introduction to ABI and Basic Verification Flow
-
-*This documentation is maintained as part of my continuous learning in RISC-V, Computer Architecture, Assembly Programming and Hardware Verification.*
