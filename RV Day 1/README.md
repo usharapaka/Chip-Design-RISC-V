@@ -51,6 +51,10 @@ An Instruction Set Architecture acts as an interface between software and hardwa
 
 ---
 
+## Figure 1
+
+<img width="1522" height="845" alt="Screenshot 2026-12-15 220834" src="https://github.com/user-attachments/assets/a969c607-e20f-45d8-b852-f221234ee164" />
+
 ## RV-D1SK1-L2 - From Apps to Hardware
 
 Applications written in high-level programming languages cannot be directly understood by the processor. They must be translated into machine instructions.
@@ -80,6 +84,11 @@ graph TD
 RISC-V provides a standard instruction set that enables communication between software and hardware.
 
 ---
+## Figure 2
+<img width="1506" height="850" alt="Screenshot 2026-12-15 220912" src="https://github.com/user-attachments/assets/2ac84fc6-92b4-4e74-a2b6-11ef2bcdd390" />
+
+## Figure 3
+<img width="1462" height="842" alt="Screenshot 2026-12-15 220931" src="https://github.com/user-attachments/assets/3feb7c67-36e3-4eb4-bd3f-584520b36a7d" />
 
 ## RV-D1SK1-L3 - Detailed Description of Course Content
 
@@ -95,6 +104,10 @@ The Day 1 workshop covers the following concepts:
 - Understanding signed and unsigned integer representation.
 
 ---
+
+## Figure 4
+
+<img width="1532" height="842" alt="Screenshot 2026-12-15 221022" src="https://github.com/user-attachments/assets/5d59f7f1-67ee-4849-9196-d06f0523084c" />
 
 # RV-D1SK2 - Labwork for RISC-V Software Toolchain
 
@@ -149,21 +162,16 @@ sum of numbers from 1 to 100 is 5050
 
 #### C Program Execution for N = 5
 
-![Sum from 1 to 5](images/sum_5.webp)
+![Sum from 1 to 5]
+
+<img width="1917" height="1141" alt="Screenshot 2026-12-13 190208" src="https://github.com/user-attachments/assets/4dd5bd12-8fd4-4a88-af6d-539038b7019f" />
+
 
 #### C Program Execution for N = 100
 
-![Sum from 1 to 100](images/sum_100.webp)
+![Sum from 1 to 100]
 
-### Errors Encountered and Resolved
-
-During the initial compilation, the following errors were encountered:
-
-- Incorrect separators in the for loop.
-- Usage of `print()` instead of `printf()`.
-- Undefined reference to `print`.
-
-These errors were corrected by using the proper C syntax and standard library function.
+<img width="1917" height="1138" alt="Screenshot 2026-12-13 190441" src="https://github.com/user-attachments/assets/e797f207-7014-417f-bd22-c665fcf4562b" />
 
 ### Observation
 
@@ -218,7 +226,9 @@ Although the output file uses the `.o` extension, it is a linked executable beca
 
 ### Compilation Screenshot
 
-![RISC-V Compilation](images/riscv_compilation.webp)
+![RISC-V Compilation]
+
+<img width="1916" height="1195" alt="Screenshot 2026-12-13 192043" src="https://github.com/user-attachments/assets/4ad9f600-6d9b-431b-ad3c-0ab4c9637680" />
 
 ### Disassembling the Executable
 
@@ -236,7 +246,9 @@ Search for the main function by typing:
 
 ### Disassembly of Main Function
 
-![RISC-V Main Disassembly](images/main_disassembly.webp)
+![RISC-V Main Disassembly]
+
+<img width="1917" height="1133" alt="Screenshot 2026-12-13 191941" src="https://github.com/user-attachments/assets/535bce01-8ef8-4c73-ad0a-1210fbe9775e" />
 
 ### Assembly Instructions Observed
 
@@ -257,7 +269,9 @@ Search for the main function by typing:
 
 ### Additional Disassembly
 
-![Additional Assembly Instructions](images/additional_disassembly.webp)
+![Additional Assembly Instructions]
+
+<img width="1917" height="1198" alt="Screenshot 2026-12-13 192107" src="https://github.com/user-attachments/assets/cc149a04-d22d-4bbd-ad69-0bb88d3a33e5" />
 
 ### Observation
 
@@ -389,11 +403,15 @@ The stack pointer is decremented by 16 bytes to allocate stack space.
 
 #### Spike Simulation and Register Debugging
 
-![Spike Simulation](images/spike_simulation.webp)
+Spike Simulation
+
+<img width="1075" height="1138" alt="Screenshot 2026-12-13 194051" src="https://github.com/user-attachments/assets/6e6cfb79-7865-4a05-a33e-ba4d99bd11bd" />
 
 #### Stack Pointer and Register Analysis
 
-![Spike Debugging](images/spike_debug.webp)
+Spike Debugging
+
+<img width="1075" height="1138" alt="Screenshot 2026-12-13 194051" src="https://github.com/user-attachments/assets/0d9397eb-1d7e-4073-ad75-44d6fda361de" />
 
 ### Observation
 
@@ -553,19 +571,25 @@ highest number represented by unsigned long long int is 18446744073709551615
 
 #### Unsigned Integer C Program
 
-![Unsigned Integer Program](images/unsigned_code.webp)
+Unsigned Integer Program
+<img width="1908" height="1196" alt="Screenshot 2026-12-13 203840" src="https://github.com/user-attachments/assets/bb03272c-7966-437c-9c2a-a18a6798bc6b" />
 
 #### Maximum Unsigned Integer Output
 
-![Unsigned Integer Output](images/unsigned_output.webp)
+Unsigned Integer Output
+
+<img width="1916" height="1195" alt="Screenshot 2026-12-13 205047" src="https://github.com/user-attachments/assets/999c86a6-aa4d-4519-b775-ac9b9d94f0b3" />
 
 ### Testing Different Powers of 2
 
 Different exponent values were tested to understand integer representation and conversion behavior.
 
-![Unsigned Integer Experiment](images/unsigned_experiment.webp)
+Unsigned Integer Experiment
+<img width="1917" height="1198" alt="Screenshot 2026-12-13 205401" src="https://github.com/user-attachments/assets/3ba09695-64a9-4430-8b38-584ba9ae1131" />
 
-![Different Integer Outputs](images/integer_experiment.webp)
+Different Integer Outputs
+
+<img width="963" height="1198" alt="Screenshot 2026-12-13 210450" src="https://github.com/user-attachments/assets/91411a10-26ae-4a18-a06f-e421c688fa4e" />
 
 For a 10-bit unsigned number:
 
@@ -664,11 +688,16 @@ lowest number represented by long long int is -2147483648
 
 #### Signed Integer C Program
 
-![Signed Integer Program](images/signed_code.webp)
+Signed Integer Program
+
+<img width="960" height="1140" alt="Screenshot 2026-12-13 211236" src="https://github.com/user-attachments/assets/f7bd7248-172f-4ede-b2ab-bfc06dd183ca" />
 
 #### Signed Integer Output
 
-![Signed Integer Output](images/signed_output.webp)
+Signed Integer Output
+
+<img width="958" height="1197" alt="Screenshot 2026-12-13 211348" src="https://github.com/user-attachments/assets/a2e41ad4-f58a-4278-b1d7-8bef58626e5f" />
+
 
 ### Error Analysis
 
