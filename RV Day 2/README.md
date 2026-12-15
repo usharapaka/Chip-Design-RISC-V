@@ -88,8 +88,6 @@ For a naturally aligned double-word access, the memory address should be divisib
 | SW | Store Word |
 | SD | Store Double Word |
 
-**Note:** LD and SD are RV64 instructions. The RV32I architecture uses 32-bit registers and does not provide the RV64 LD and SD instructions.
-
 ## 3. Load, Add and Store Instructions With Example
 
 RISC-V assembly instructions can perform arithmetic operations and transfer data between registers and memory.
@@ -337,6 +335,9 @@ Return to C Program
 Print the Result
 ```
 
+## Figure 1
+<img width="1917" height="1197" alt="Screenshot 2026-12-14 144605" src="https://github.com/user-attachments/assets/cc013ef8-47ab-46a5-8b09-ddf24ea7a765" />
+
 ## 4. Compile the C and Assembly Programs
 
 The screenshots show the following RV64 compilation command:
@@ -398,6 +399,9 @@ Press `q` to exit the `less` viewer.
 - Understand how C code is translated into RISC-V instructions.
 
 ---
+
+## Figure 2
+<img width="1917" height="1198" alt="Screenshot 2026-12-14 144813" src="https://github.com/user-attachments/assets/f88c7329-4565-45d5-89fd-caf3508f76bc" />
 
 # SK3 – Basic Verification Flow Using Icarus Verilog
 
@@ -535,8 +539,6 @@ module testbench;
 endmodule
 ```
 
-**Note:** This is an educational excerpt based on the visible portion of the screenshot. It is not the complete original testbench. The actual course `testbench.v` includes additional memory-handling and processor-control logic.
-
 ### Testbench Explanation
 
 **Clock Generation**
@@ -642,43 +644,7 @@ python3 hex8tohex32.py firmware.hex > firmware32.hex
 
 This converts the hexadecimal memory representation into the 32-bit format expected by the testbench configuration.
 
-## 6. Compile and Run the Verilog Simulation
-
-### Compile Using Icarus Verilog
-
-```bash
-iverilog -o testbench.vvp testbench.v picorv32.v
-```
-
-This compiles the Verilog testbench and PicoRV32 processor RTL into a simulation executable.
-
-### Run the Simulation
-
-```bash
-vvp -N testbench.vvp
-```
-
-The VVP simulator executes the compiled testbench.
-
-### View Waveforms
-
-If waveform generation is enabled in the testbench:
-
-```bash
-gtkwave testbench.vcd
-```
-
-GTKWave can be used to inspect signals such as:
-- Clock.
-- Reset.
-- Memory address.
-- Memory data.
-- Processor trap.
-- Memory control signals.
-
-The waveform filename depends on the testbench configuration.
-
-## 7. Run the Complete Course Script
+## 6. Run the Complete Course Script
 
 The course provides a shell script called `rv32im.sh` to automate the build and simulation process.
 
@@ -742,9 +708,7 @@ C Program + Assembly Program
    Simulation Output
 ```
 
-**Important:** The complete build script depends on the original course files, including the linker scripts, startup code, system-call support, and memory-conversion script. The commands above document the visible build flow; use the supplied course script for the complete execution.
-
-## 8. Observed Simulation Results
+## 7. Observed Simulation Results
 
 ### Spike Simulation
 
@@ -770,6 +734,33 @@ Another run shows:
 Sum of number from 1 to 2 is 3
 TRAP
 ```
+
+## Figure 3
+<img width="1917" height="1141" alt="Screenshot 2026-12-14 145335" src="https://github.com/user-attachments/assets/59981c77-24ee-4f0f-85a7-af7500553146" />
+
+## Figure 4
+<img width="1917" height="1138" alt="Screenshot 2026-12-14 145513" src="https://github.com/user-attachments/assets/f1f0f77d-74a0-448e-b45d-3f160bc02d0a" />
+
+## Figure 5
+<img width="1917" height="1141" alt="Screenshot 2026-12-14 145614" src="https://github.com/user-attachments/assets/ab234aaf-b875-4cee-9983-5978bf3565f1" />
+
+## Figure 6
+<img width="1917" height="1143" alt="Screenshot 2026-12-14 145850" src="https://github.com/user-attachments/assets/cc69c00f-f9ad-4738-a353-aa9c9067222c" />
+
+## Figure 7
+<img width="1917" height="1138" alt="Screenshot 2026-12-14 150002" src="https://github.com/user-attachments/assets/3ab2c5e4-d6d0-4b4d-a898-d08c51cc3ad3" />
+
+## Figure 8
+<img width="1917" height="1141" alt="Screenshot 2026-12-14 150148" src="https://github.com/user-attachments/assets/fd236fb9-664e-43d3-9690-55f1c762a8e9" />
+
+## Figure 9
+<img width="1917" height="1130" alt="Screenshot 2026-12-14 150249" src="https://github.com/user-attachments/assets/11fb697b-a02d-4df1-a660-1218dda73288" />
+
+## Figure 10
+<img width="1917" height="1140" alt="Screenshot 2026-12-14 150441" src="https://github.com/user-attachments/assets/e77029af-f5fe-41af-8d50-75e129026cb7" />
+
+## Figure 11
+<img width="1917" height="1128" alt="Screenshot 2026-12-14 150503" src="https://github.com/user-attachments/assets/e19b6f22-258f-4fde-beb8-6d72d04d5f58" />
 
 ### Observation
 
