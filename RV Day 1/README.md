@@ -1,718 +1,605 @@
-# Day 1 – Introduction to RISC-V ISA and GNU Compiler Toolchain
+# RISC-V Workshop
 
-**Learning Area:** RISC-V ISA, Computer Architecture and GNU Compiler Toolchain  
-**Day:** 01  
-**Date:** 15 December 2026
+# Day 1 - Introduction to RISC-V ISA and GNU Compiler Toolchain
+
+## Overview
+
+Day 1 of the RISC-V workshop focuses on understanding the fundamentals of the RISC-V Instruction Set Architecture (ISA), the GNU compiler toolchain, Spike simulation, assembly-level debugging, and signed and unsigned integer representation.
+
+The practical sessions were performed using Ubuntu in Oracle VirtualBox.
+
+## Tools Used
+
+- Ubuntu Linux
+- Oracle VirtualBox
+- GCC Compiler
+- RISC-V GNU Compiler Toolchain
+- Spike RISC-V ISA Simulator
+- Proxy Kernel (PK)
+- Vim Editor
+- RISC-V Objdump
 
 ---
 
-# 1. Introduction
+# RV-D1SK1 - Introduction to RISC-V Basic Keywords
 
-RISC-V is an open-standard Instruction Set Architecture (ISA) based on Reduced Instruction Set Computer (RISC) principles.
+## RV-D1SK1-L1 - Introduction
 
-It defines the instructions that a processor can execute and provides an interface between software and hardware.
+RISC-V is an open-standard Instruction Set Architecture (ISA) based on the Reduced Instruction Set Computer (RISC) design principles.
 
-RISC-V was originally developed at the University of California, Berkeley, and is now maintained by RISC-V International.
+An Instruction Set Architecture acts as an interface between software and hardware. It defines the instructions that a processor can understand and execute.
 
-## 1.1 What is RISC-V?
+### Key Features of RISC-V
 
-RISC-V stands for Reduced Instruction Set Computer – Five.
+- Open-standard instruction set architecture.
+- Simple and modular instruction set.
+- Supports 32-bit and 64-bit architectures.
+- Extensible architecture.
+- Suitable for embedded systems and general-purpose processors.
 
-It is an open-standard ISA that allows developers and organizations to design and implement their own processors.
+### Basic RISC-V Terminology
 
-### Applications of RISC-V
-
-- Embedded Systems
-- Microcontrollers
-- Internet of Things (IoT)
-- Processor and SoC Development
-- Computer Architecture Research
-- High-Performance Computing
-
-## 1.2 Important Features
-
-1. Open-standard architecture.
-2. Simple and modular instruction set.
-3. Extensible architecture.
-4. Supports different processor widths.
-5. Suitable for different applications.
-
-## 1.3 RISC-V Base Instruction Sets
-
-| Base ISA | Description |
+| Term | Description |
 |---|---|
+| ISA | Instruction Set Architecture |
+| RISC | Reduced Instruction Set Computer |
 | RV32I | 32-bit base integer instruction set |
 | RV64I | 64-bit base integer instruction set |
-| RV32E | Reduced-register 32-bit base integer instruction set |
-| RV64E | Reduced-register 64-bit base integer instruction set |
-
-## 1.4 RISC-V Extensions
-
-| Extension | Description |
-|---|---|
-| M | Multiplication and Division |
-| A | Atomic Instructions |
-| F | Single-Precision Floating Point |
-| D | Double-Precision Floating Point |
-| C | Compressed Instructions |
-| V | Vector Instructions |
-
-## 1.5 RISC-V Registers
-
-The standard RISC-V integer base architecture provides 32 general-purpose registers, named x0 to x31.
-
-| Register | Name | Purpose |
-|---|---|---|
-| x0 | Zero | Always contains zero |
-| x1 | ra | Return address |
-| x2 | sp | Stack pointer |
-| x5–x7 | t0–t2 | Temporary registers |
-| x8 | s0/fp | Saved register / frame pointer |
-| x10–x11 | a0–a1 | Function arguments and return values |
+| ABI | Application Binary Interface |
+| GCC | GNU Compiler Collection |
+| Spike | RISC-V ISA Simulator |
 
 ---
 
-# 2. From Applications to Hardware
+## RV-D1SK1-L2 - From Apps to Hardware
 
-## 2.1 Objective
+Applications written in high-level programming languages cannot be directly understood by the processor. They must be translated into machine instructions.
 
-To understand how a software application is transformed into machine instructions and executed by processor hardware.
+### Software to Hardware Flow
 
-## 2.2 Introduction
-
-Applications are developed using high-level programming languages such as C and C++.
-
-However, processors execute machine instructions represented in binary form.
-
-Therefore, source code passes through multiple stages before hardware can execute it.
-
-## 2.3 Software-to-Hardware Execution Flow
-
-```text
-Application / Source Code
-          |
-          v
-      Compiler
-          |
-          v
-    Assembly Code
-          |
-          v
-       Assembler
-          |
-          v
-       Object File
-          |
-          v
-        Linker
-          |
-          v
-    Executable File
-          |
-          v
-       Processor
-          |
-          v
-   Hardware Execution
+```mermaid
+graph TD
+    A[Application Software] --> B[System Software]
+    B --> C[Compiler]
+    C --> D[Assembly Instructions]
+    D --> E[Assembler]
+    E --> F[Machine Code]
+    F --> G[Processor Hardware]
 ```
 
-## 2.4 Explanation of Each Stage
+### Components of the Flow
 
-### Application
+- **Application Software:** Programs written using high-level languages such as C and C++.
+- **System Software:** Provides services and interfaces required by applications.
+- **Compiler:** Converts high-level source code into assembly instructions.
+- **Assembler:** Converts assembly instructions into machine code.
+- **Linker:** Combines object files and required libraries into an executable.
+- **ISA:** Defines the interface between software and processor hardware.
+- **Hardware:** Executes the machine instructions.
 
-The application contains source code written by a programmer.
-
-Example:
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    int a = 10;
-    int b = 20;
-    int sum = a + b;
-
-    printf("Sum = %d\n", sum);
-
-    return 0;
-}
-```
-
-### Compiler
-
-The compiler translates high-level source code into lower-level instructions.
-
-### Assembly Code
-
-Assembly language represents processor instructions using human-readable mnemonics.
-
-Examples:
-
-- ADD – Addition
-- SUB – Subtraction
-- LW – Load Word
-- SW – Store Word
-- JAL – Jump and Link
-
-### Assembler
-
-The assembler converts assembly instructions into machine code and generates object files.
-
-### Linker
-
-The linker combines object files and required libraries to create an executable file.
-
-### Processor
-
-The processor fetches, decodes and executes instructions according to its ISA.
-
-## 2.5 Role of RISC-V ISA
-
-The RISC-V ISA acts as an interface between software and hardware.
-
-It defines:
-
-- Processor instructions
-- Registers
-- Supported operations
-- Memory access behavior
-- Control-flow operations
-
-## 2.6 Important Tools
-
-| Tool | Purpose |
-|---|---|
-| GCC | Compilation |
-| Assembler | Machine-code generation |
-| Linker | Combining object files |
-| Objdump | Assembly and machine-code inspection |
-| Spike | RISC-V instruction simulation |
-| GDB | Debugging |
+RISC-V provides a standard instruction set that enables communication between software and hardware.
 
 ---
 
-# 3. Detailed Description of Course Content
+## RV-D1SK1-L3 - Detailed Description of Course Content
 
-## 3.1 Objective
+The Day 1 workshop covers the following concepts:
 
-To understand the overall structure and major topics covered in the RISC-V learning course.
-
-## 3.2 Course Modules
-
-### Module 1 – Introduction to RISC-V
-
-- RISC-V architecture fundamentals
-- Instruction Set Architecture
-- RISC and CISC concepts
-- RISC-V base instruction sets
-- RISC-V extensions
-- Software-to-hardware execution flow
-
-### Module 2 – GNU Compiler Toolchain
-
-- C programming
-- Cross compilation
-- GCC compiler
-- Assembly language
-- Object files
-- Disassembly using Objdump
-
-### Module 3 – Spike Simulator
-
-- Introduction to Spike
-- RISC-V instruction simulation
-- Program execution
-- Debugging
-- Register inspection
-- Instruction-level analysis
-
-### Module 4 – Integer Number Representation
-
-- Binary number system
-- Decimal number system
-- 64-bit unsigned numbers
-- 64-bit signed numbers
-- Two's complement representation
-- Signed and unsigned arithmetic
-
-## 3.3 Practical Learning
-
-The practical exercises include:
-
-1. Writing C programs.
-2. Compiling programs using RISC-V GCC.
-3. Examining generated assembly instructions.
-4. Simulating programs using Spike.
-5. Debugging instruction execution.
-6. Performing signed and unsigned calculations.
+- Fundamentals of RISC-V ISA.
+- Understanding the software-to-hardware flow.
+- Writing and executing C programs.
+- Cross-compilation using the RISC-V GNU toolchain.
+- Understanding RISC-V assembly instructions.
+- Simulation using Spike.
+- Debugging and register-level analysis.
+- Understanding signed and unsigned integer representation.
 
 ---
 
-# 4. Labwork for RISC-V Software Toolchain
+# RV-D1SK2 - Labwork for RISC-V Software Toolchain
 
-## 4.1 C Program to Compute Sum from 1 to N
+## RV-D1SK2-L1 - C Program to Compute Sum From 1 to N
 
-### Objective
+### Aim
 
-To write a C program that calculates the sum of natural numbers from 1 to N.
-
-### Mathematical Formula
-
-\[
-Sum = \frac{N(N+1)}{2}
-\]
-
-Example:
-
-If N = 5,
-
-\[
-Sum = 1+2+3+4+5 = 15
-\]
+To write a C program that calculates the sum of natural numbers from 1 to N and execute it using the native GCC compiler.
 
 ### C Program
 
+File name: `sum1ton.c`
+
 ```c
 #include <stdio.h>
 
 int main()
 {
-    int n, sum = 0;
+    int i, sum = 0, n = 100;
 
-    printf("Enter the value of N: ");
-    scanf("%d", &n);
-
-    for (int i = 1; i <= n; i++)
+    for(i = 1; i <= n; ++i)
     {
-        sum = sum + i;
+        sum += i;
     }
 
-    printf("Sum of first %d natural numbers = %d\n", n, sum);
+    printf("sum of numbers from 1 to %d is %d\n", n, sum);
 
     return 0;
 }
 ```
 
-### Program Explanation
+### Compilation and Execution
 
-- `stdio.h` provides standard input/output functions.
-- `main()` is the starting point of the program.
-- `n` stores the user input.
-- `sum` stores the calculated result.
-- The `for` loop adds numbers from 1 to N.
-- `printf()` displays the result.
-
-### Expected Output
-
-```text
-Enter the value of N: 5
-Sum of first 5 natural numbers = 15
+```bash
+gcc sum1ton.c
+./a.out
 ```
 
-### Algorithm
+### Output for N = 5
 
-1. Start the program.
-2. Read N.
-3. Initialize sum to zero.
-4. Repeat from 1 to N.
-5. Add each number to sum.
-6. Display the result.
-7. Stop.
+```text
+sum of numbers from 1 to 5 is 15
+```
+
+### Output for N = 100
+
+```text
+sum of numbers from 1 to 100 is 5050
+```
+
+### Lab Screenshots
+
+#### C Program Execution for N = 5
+
+![Sum from 1 to 5](images/sum_5.webp)
+
+#### C Program Execution for N = 100
+
+![Sum from 1 to 100](images/sum_100.webp)
+
+### Errors Encountered and Resolved
+
+During the initial compilation, the following errors were encountered:
+
+- Incorrect separators in the for loop.
+- Usage of `print()` instead of `printf()`.
+- Undefined reference to `print`.
+
+These errors were corrected by using the proper C syntax and standard library function.
+
+### Observation
+
+The program successfully calculates the sum of natural numbers using a for loop.
+
+The result can be verified using the mathematical formula:
+
+Sum = N × (N + 1) / 2
+
+For N = 100:
+
+Sum = 100 × 101 / 2 = 5050
 
 ---
 
-## 4.2 RISC-V GCC Compile and Disassemble
+## RV-D1SK2-L2 - RISC-V GCC Compile and Disassemble
 
-### Objective
+### Aim
 
-To compile a C program using the RISC-V GNU compiler and analyze generated machine instructions using the disassembler.
+To cross-compile the C program for the RISC-V architecture and analyze the generated assembly instructions.
 
-### Introduction
-
-GNU Compiler Collection (GCC) supports multiple programming languages and processor architectures.
-
-A RISC-V cross compiler generates code for RISC-V processors.
-
-Disassembly converts machine-code instructions into human-readable assembly instructions.
-
-### Check Compiler Installation
+### RISC-V Compilation Using -O1
 
 ```bash
-riscv64-unknown-elf-gcc --version
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 ```
 
-### Check Objdump
+### RISC-V Compilation Using -Ofast
 
 ```bash
-riscv64-unknown-elf-objdump --version
+riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 ```
 
-### Compile the C Program
+### Description of Compiler Options
 
-For an RV64IMAC target using LP64 ABI:
-
-```bash
-riscv64-unknown-elf-gcc -O1 -march=rv64imac -mabi=lp64 -o sum.elf sum_1_to_n.c
-```
-
-### Generate Assembly Code
-
-```bash
-riscv64-unknown-elf-gcc -S -O1 -march=rv64imac -mabi=lp64 sum_1_to_n.c -o sum.s
-```
-
-### Generate Object File
-
-```bash
-riscv64-unknown-elf-gcc -c -O1 -march=rv64imac -mabi=lp64 sum_1_to_n.c -o sum.o
-```
-
-### Disassemble the Object File
-
-```bash
-riscv64-unknown-elf-objdump -d sum.o
-```
-
-To display source code along with assembly:
-
-```bash
-riscv64-unknown-elf-objdump -d -S sum.o
-```
-
-### Common RISC-V Instructions
-
-| Instruction | Description |
+| Option | Description |
 |---|---|
-| ADD | Addition |
-| ADDI | Addition with immediate |
-| SUB | Subtraction |
-| LUI | Load Upper Immediate |
-| LW | Load Word |
-| SW | Store Word |
-| JAL | Jump and Link |
-| BEQ | Branch if Equal |
+| riscv64-unknown-elf-gcc | RISC-V cross-compiler |
+| -O1 | Enables basic compiler optimizations |
+| -Ofast | Enables aggressive compiler optimizations |
+| -mabi=lp64 | Specifies the 64-bit integer ABI |
+| -march=rv64i | Specifies the RV64I base integer architecture |
+| -o | Specifies the output file name |
 
-### Expected Observations
+### Checking the Generated File
 
-- Successful compilation generates an object or executable file.
-- Assembly instructions can be inspected.
-- Objdump displays machine instructions and their assembly representations.
+```bash
+ls -ltr sum1ton.o
+```
 
-The exact instructions depend on compiler options and optimization settings.
+Although the output file uses the `.o` extension, it is a linked executable because the compilation command does not use the `-c` option.
+
+### Compilation Screenshot
+
+![RISC-V Compilation](images/riscv_compilation.webp)
+
+### Disassembling the Executable
+
+The objdump utility is used to convert machine instructions into readable assembly instructions.
+
+```bash
+riscv64-unknown-elf-objdump -d sum1ton.o | less
+```
+
+Search for the main function by typing:
+
+```text
+/main
+```
+
+### Disassembly of Main Function
+
+![RISC-V Main Disassembly](images/main_disassembly.webp)
+
+### Assembly Instructions Observed
+
+| Address | Instruction | Description |
+|---|---|---|
+| 100b0 | lui a2,0x1 | Loads upper immediate into a2 |
+| 100b4 | lui a0,0x21 | Loads upper immediate into a0 |
+| 100b8 | addi sp,sp,-16 | Allocates stack space |
+| 100bc | addi a2,a2,954 | Adds immediate value to a2 |
+| 100c0 | li a1,100 | Loads the value 100 into a1 |
+| 100c4 | addi a0,a0,384 | Calculates the format string address |
+| 100c8 | sd ra,8(sp) | Stores the return address on the stack |
+| 100cc | jal ra,1040c | Calls the printf function |
+| 100d0 | ld ra,8(sp) | Restores the return address |
+| 100d4 | li a0,0 | Sets the return value to zero |
+| 100d8 | addi sp,sp,16 | Restores the stack pointer |
+| 100dc | ret | Returns from the function |
+
+### Additional Disassembly
+
+![Additional Assembly Instructions](images/additional_disassembly.webp)
+
+### Observation
+
+The compiler generates RISC-V assembly instructions from the C source code.
+
+With aggressive optimization, the compiler evaluates the sum during compilation because N is a constant.
+
+The generated instructions load the result directly instead of executing the original loop.
+
+The value loaded into register a2 is:
+
+```text
+0x1000 + 954 = 5050
+```
+
+This demonstrates compiler optimization and constant folding.
 
 ---
 
-## 4.3 Spike Simulation and Debugging
+## RV-D1SK2-L3 - Spike Simulation and Debug
 
-### Objective
+### Aim
 
-To understand how RISC-V programs are simulated and debugged using the Spike instruction set simulator.
+To execute the RISC-V executable using the Spike simulator and analyze register values through instruction-level debugging.
 
-### Introduction
+### Spike Simulator
 
-Spike is a RISC-V ISA simulator used to execute RISC-V machine instructions in a simulated processor environment.
+Spike is a functional RISC-V ISA simulator that allows RISC-V programs to be executed without physical RISC-V hardware.
 
-It helps developers understand processor execution without requiring physical RISC-V hardware.
-
-### Check Spike Installation
+### Executing the Program
 
 ```bash
-spike --help
+spike pk sum1ton.o
 ```
 
-### Simulation Process
+### Output
 
 ```text
-C Program
-    |
-    v
-RISC-V GCC Compiler
-    |
-    v
-RISC-V Executable
-    |
-    v
-Spike Simulator
-    |
-    v
-Instruction Execution
-    |
-    v
-Debugging and Analysis
+bbl loader
+sum of numbers from 1 to 100 is 5050
 ```
 
-### Run a RISC-V Program
-
-For a compatible Linux-style executable and Proxy Kernel:
+### Debug Mode
 
 ```bash
-spike pk sum.elf
+spike -d pk sum1ton.o
 ```
 
-### Enable Interactive Debugging
+### Debug Commands
 
-```bash
-spike -d pk sum.elf
-```
-
-### Common Debugging Commands
-
-| Command | Purpose |
+| Command | Description |
 |---|---|
-| help | Displays debugger commands |
-| reg 0 | Displays integer registers |
-| rs | Steps one instruction |
-| r 0 | Displays register information |
+| until pc 0 100b0 | Executes until the specified program counter address |
+| reg 0 a2 | Displays the value of register a2 |
+| reg 0 a0 | Displays the value of register a0 |
+| reg 0 sp | Displays the stack pointer |
+| Enter | Executes the next instruction |
 | q | Exits the simulator |
 
-The exact commands can vary depending on the Spike version.
+### Debugging Register a2
 
-### Instruction Execution Cycle
+```text
+(spike) until pc 0 100b0
+(spike) reg 0 a2
+0x0000000000000000
+```
 
-1. Fetch – Retrieve the instruction.
-2. Decode – Identify the operation.
-3. Execute – Perform the operation.
-4. Memory Access – Access memory if required.
-5. Write Back – Store the result in a register.
+Execute the next instruction:
 
-### Expected Observations
+```assembly
+lui a2,0x1
+```
 
-During simulation, observe:
+Check the register value again:
 
-- Program execution.
-- Instruction flow.
-- Register value changes.
-- Program control flow.
-- Final program result.
+```text
+(spike) reg 0 a2
+0x0000000000001000
+```
 
-A compatible executable and execution environment are required. Bare-metal programs require an appropriate startup and execution setup.
+### Debugging Register a0
+
+Execute the following instruction:
+
+```assembly
+lui a0,0x21
+```
+
+Register value after execution:
+
+```text
+(spike) reg 0 a0
+0x0000000000021000
+```
+
+### Debugging the Stack Pointer
+
+Before executing the instruction:
+
+```text
+(spike) reg 0 sp
+0x0000003ffffffb50
+```
+
+Instruction:
+
+```assembly
+addi sp,sp,-16
+```
+
+After executing the instruction:
+
+```text
+(spike) reg 0 sp
+0x0000003ffffffb40
+```
+
+The stack pointer is decremented by 16 bytes to allocate stack space.
+
+### Register Analysis
+
+| Register | Before Execution | After Execution |
+|---|---|---|
+| a2 | 0x0000000000000000 | 0x0000000000001000 |
+| a0 | Not recorded | 0x0000000000021000 |
+| sp | 0x0000003ffffffb50 | 0x0000003ffffffb40 |
+
+### Lab Screenshots
+
+#### Spike Simulation and Register Debugging
+
+![Spike Simulation](images/spike_simulation.webp)
+
+#### Stack Pointer and Register Analysis
+
+![Spike Debugging](images/spike_debug.webp)
+
+### Observation
+
+The Spike simulator successfully executes the RISC-V program and produces the same result as the native GCC compiler.
+
+Instruction-level debugging helps in understanding register operations, stack allocation, and the execution of RISC-V assembly instructions.
 
 ---
 
-# 5. Integer Number Representation
+# RV-D1SK3 - Integer Number Representation
 
-## 5.1 64-bit Number System for Unsigned Numbers
+## RV-D1SK3-L1 - 64-bit Number System for Unsigned Numbers
 
-### Objective
-
-To understand how unsigned integers are represented using a 64-bit binary number system.
-
-### Introduction
-
-A bit is the smallest unit of digital information and can contain either 0 or 1.
-
-Unsigned integers represent only non-negative numbers, including zero.
+An unsigned integer represents only non-negative numbers.
 
 In a 64-bit unsigned number system, all 64 bits are used to represent the numerical value.
 
-### Range of Unsigned 64-bit Numbers
+### General Formula
 
-Total possible combinations:
+For an N-bit unsigned integer:
 
-\[
-2^{64}
-\]
+Minimum value = 0
+
+Maximum value = 2^N - 1
+
+### Unsigned Number Representation
+
+| Number of Bits | Minimum Value | Maximum Value |
+|---|---:|---:|
+| 8-bit | 0 | 255 |
+| 16-bit | 0 | 65535 |
+| 32-bit | 0 | 4294967295 |
+| 64-bit | 0 | 18446744073709551615 |
+
+### 64-bit Unsigned Range
 
 Minimum value:
 
-\[
+```text
 0
-\]
+```
 
 Maximum value:
 
-\[
-2^{64}-1
-\]
+```text
+2^64 - 1 = 18446744073709551615
+```
 
-Range:
+Hexadecimal representation of the maximum value:
 
 ```text
-0 to 18,446,744,073,709,551,615
+0xFFFFFFFFFFFFFFFF
 ```
-
-### Binary Representation
-
-Decimal number: 10
-
-64-bit binary representation:
-
-```text
-0000000000000000000000000000000000000000000000000000000000001010
-```
-
-### C Programming Example
-
-```c
-#include <stdio.h>
-#include <stdint.h>
-#include <inttypes.h>
-
-int main()
-{
-    uint64_t num = 100;
-
-    printf("Unsigned number = %" PRIu64 "\n", num);
-
-    return 0;
-}
-```
-
-### Maximum Unsigned Value
-
-```c
-#include <stdio.h>
-#include <stdint.h>
-#include <inttypes.h>
-
-int main()
-{
-    uint64_t num = UINT64_MAX;
-
-    printf("Maximum unsigned value = %" PRIu64 "\n", num);
-
-    return 0;
-}
-```
-
-### Important Characteristics
-
-- Represents non-negative values only.
-- Uses all 64 bits for the numerical value.
-- Does not reserve a bit for a sign.
-- Useful for representing large positive values.
 
 ---
 
-## 5.2 64-bit Number System for Signed Numbers
+## RV-D1SK3-L2 - 64-bit Number System for Signed Numbers
 
-### Objective
+Signed integers can represent both positive and negative numbers.
 
-To understand how signed integers are represented using a 64-bit binary number system.
+RISC-V uses two's complement representation for signed integers.
 
-### Introduction
+In a 64-bit signed integer, the most significant bit indicates the sign.
 
-Signed integers represent both positive and negative values, including zero.
+- MSB = 0 indicates a non-negative number.
+- MSB = 1 indicates a negative number.
 
-Modern computer systems commonly use Two's Complement representation for signed integers.
+### General Formula
 
-### Two's Complement Representation
+For an N-bit signed integer:
 
-Two's complement is a binary representation technique used to represent negative numbers.
+Minimum value = -2^(N-1)
 
-In an N-bit signed representation:
+Maximum value = 2^(N-1) - 1
 
-- Positive numbers use ordinary binary representation.
-- Negative numbers are represented using two's complement.
-- The most significant bit indicates the sign.
+### Signed Number Representation
 
-### Range of Signed 64-bit Numbers
+| Number of Bits | Minimum Value | Maximum Value |
+|---|---:|---:|
+| 8-bit | -128 | 127 |
+| 16-bit | -32768 | 32767 |
+| 32-bit | -2147483648 | 2147483647 |
+| 64-bit | -9223372036854775808 | 9223372036854775807 |
+
+### 64-bit Signed Range
+
+Maximum value:
+
+```text
+2^63 - 1 = 9223372036854775807
+```
 
 Minimum value:
 
-\[
--2^{63}
-\]
-
-Maximum value:
-
-\[
-2^{63}-1
-\]
-
-Range:
-
 ```text
--9,223,372,036,854,775,808
-to
- 9,223,372,036,854,775,807
+-2^63 = -9223372036854775808
 ```
 
-### Example: Represent -5 Using 8 Bits
+### Hexadecimal Representation
 
-Step 1: Convert positive 5 into binary.
+| Value | Hexadecimal Representation |
+|---|---|
+| Maximum signed value | 0x7FFFFFFFFFFFFFFF |
+| Minimum signed value | 0x8000000000000000 |
+| Zero | 0x0000000000000000 |
+| -1 | 0xFFFFFFFFFFFFFFFF |
 
-```text
-00000101
-```
+---
 
-Step 2: Invert all bits.
+## RV-D1SK3-L3 - Lab for Signed and Unsigned Numbers
 
-```text
-11111010
-```
+### Experiment 1 - Unsigned 64-bit Integer
 
-Step 3: Add 1.
+### Aim
 
-```text
-11111011
-```
+To determine the maximum value represented by an unsigned long long integer.
 
-Therefore:
+### Original C Program
 
-```text
--5 = 11111011
-```
-
-### C Programming Example
+File name: `unsignedHighest.c`
 
 ```c
 #include <stdio.h>
-#include <stdint.h>
-#include <inttypes.h>
+#include <math.h>
 
 int main()
 {
-    int64_t num = -100;
+    unsigned long long int max =
+        (unsigned long long int)(pow(2,64)-1);
 
-    printf("Signed number = %" PRId64 "\n", num);
+    printf("highest number represented by unsigned long long int is %llu\n", max);
 
     return 0;
 }
 ```
 
-### Important Characteristics
+### Compilation
 
-- Supports positive and negative values.
-- Uses Two's Complement representation.
-- Most significant bit indicates the sign.
-- Range is from -2^63 to 2^63 - 1.
+```bash
+riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o unsignedHighest.o unsignedHighest.c
+```
 
----
+### Execution
 
-## 5.3 Lab for Signed and Unsigned Numbers
+```bash
+spike pk unsignedHighest.o
+```
 
-### Objective
+### Observed Output
 
-To understand the difference between signed and unsigned integers through C programming examples.
+```text
+bbl loader
+highest number represented by unsigned long long int is 18446744073709551615
+```
 
-### Difference Between Signed and Unsigned Integers
+### Lab Screenshots
 
-| Feature | Signed 64-bit | Unsigned 64-bit |
-|---|---|---|
-| C Data Type | int64_t | uint64_t |
-| Size | 64 bits | 64 bits |
-| Negative Values | Supported | Not supported |
-| Minimum | -2^63 | 0 |
-| Maximum | 2^63 - 1 | 2^64 - 1 |
-| Representation | Two's Complement | Unsigned Binary |
+#### Unsigned Integer C Program
 
-### C Program
+![Unsigned Integer Program](images/unsigned_code.webp)
+
+#### Maximum Unsigned Integer Output
+
+![Unsigned Integer Output](images/unsigned_output.webp)
+
+### Testing Different Powers of 2
+
+Different exponent values were tested to understand integer representation and conversion behavior.
+
+![Unsigned Integer Experiment](images/unsigned_experiment.webp)
+
+![Different Integer Outputs](images/integer_experiment.webp)
+
+For a 10-bit unsigned number:
+
+```text
+2^10 - 1 = 1023
+```
+
+The maximum value represented by a 64-bit unsigned integer is:
+
+```text
+18446744073709551615
+```
+
+### Limitation of the Original Program
+
+The pow() function returns a floating-point value of type double.
+
+A double cannot precisely represent every 64-bit integer. Therefore, the expression pow(2,64)-1 may be rounded to 2^64, which is outside the range of an unsigned long long integer.
+
+Converting an out-of-range floating-point value into an integer results in undefined behavior in C.
+
+Although the observed output matches the expected maximum value, this method is not reliable.
+
+### Corrected C Program
 
 ```c
 #include <stdio.h>
-#include <stdint.h>
-#include <inttypes.h>
+#include <limits.h>
 
 int main()
 {
-    int64_t signed_num = -10;
-    uint64_t unsigned_num = 10;
+    unsigned long long int max = ULLONG_MAX;
 
-    printf("Signed number = %" PRId64 "\n", signed_num);
-
-    printf("Unsigned number = %" PRIu64 "\n", unsigned_num);
+    printf("Highest unsigned long long int: %llu\n", max);
 
     return 0;
 }
@@ -721,162 +608,157 @@ int main()
 ### Expected Output
 
 ```text
-Signed number = -10
-Unsigned number = 10
+Highest unsigned long long int: 18446744073709551615
 ```
 
-### Understanding Unsigned Underflow
+---
 
-Unsigned integer arithmetic wraps around modulo 2^64.
+### Experiment 2 - Signed 64-bit Integer
 
-Example:
+### Aim
+
+To determine the maximum and minimum values represented by a signed long long integer.
+
+### Original C Program
+
+File name: `signedHighest.c`
 
 ```c
 #include <stdio.h>
-#include <stdint.h>
-#include <inttypes.h>
+#include <math.h>
 
 int main()
 {
-    uint64_t num = 0;
+    long long int max = (int)(pow(2,63)-1);
+    long long int min = (int)(pow(2,63)*-1);
 
-    num = num - 1;
+    printf("highest number represented by long long int is %lld\n", max);
 
-    printf("Result = %" PRIu64 "\n", num);
+    printf("lowest number represented by long long int is %lld\n", min);
 
     return 0;
 }
 ```
 
-Expected output:
+### Compilation
 
-```text
-Result = 18446744073709551615
+```bash
+riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o signedHighest.o signedHighest.c
 ```
 
-### Understanding Signed and Unsigned Comparison
+### Execution
+
+```bash
+spike pk signedHighest.o
+```
+
+### Observed Output
+
+```text
+bbl loader
+highest number represented by long long int is 2147483647
+lowest number represented by long long int is -2147483648
+```
+
+### Lab Screenshots
+
+#### Signed Integer C Program
+
+![Signed Integer Program](images/signed_code.webp)
+
+#### Signed Integer Output
+
+![Signed Integer Output](images/signed_output.webp)
+
+### Error Analysis
+
+The observed output corresponds to the limits of a 32-bit signed integer instead of a 64-bit signed integer.
+
+The original program explicitly converts the floating-point result into an int using the (int) typecast.
+
+Under the LP64 ABI:
+
+- int is 32 bits.
+- long is 64 bits.
+- long long is 64 bits.
+- Pointers are 64 bits.
+
+The conversion to int occurs before assigning the result to the long long variable.
+
+Since the floating-point values exceed the range of int, the conversion has undefined behavior.
+
+The observed 32-bit boundary values are therefore not the correct limits of a signed 64-bit integer.
+
+### Corrected C Program
 
 ```c
 #include <stdio.h>
+#include <limits.h>
 
 int main()
 {
-    int a = -1;
-    unsigned int b = 1;
+    long long int max = LLONG_MAX;
+    long long int min = LLONG_MIN;
 
-    if (a < b)
-    {
-        printf("a is smaller\n");
-    }
-    else
-    {
-        printf("b is smaller or equal\n");
-    }
+    printf("Highest signed long long int: %lld\n", max);
+
+    printf("Lowest signed long long int: %lld\n", min);
 
     return 0;
 }
 ```
 
-Expected output on common systems with 32-bit int:
+### Expected Output After Correction
 
 ```text
-b is smaller or equal
+Highest signed long long int: 9223372036854775807
+Lowest signed long long int: -9223372036854775808
 ```
 
-Explanation:
-
-When a negative signed integer is compared with an unsigned integer of the same rank, the signed value is converted to unsigned under the usual arithmetic conversions. This can produce an unexpected comparison result.
-
-### Observations
-
-- Signed integers represent positive and negative values.
-- Unsigned integers represent non-negative values.
-- Unsigned arithmetic wraps around.
-- Signed and unsigned comparisons require care.
-- Data types affect program behavior.
+The corrected program uses the standard integer limit macros defined in limits.h.
 
 ---
 
-# 6. Important Commands Summary
+## Comparison of Signed and Unsigned 64-bit Integers
 
-| Command | Purpose |
-|---|---|
-| `riscv64-unknown-elf-gcc --version` | Check compiler version |
-| `riscv64-unknown-elf-objdump --version` | Check Objdump |
-| `gcc -S program.c` | Generate assembly using host GCC |
-| `riscv64-unknown-elf-gcc -S program.c` | Generate RISC-V assembly |
-| `riscv64-unknown-elf-gcc -c program.c` | Generate object file |
-| `riscv64-unknown-elf-objdump -d program.o` | Disassemble object file |
-| `spike --help` | Check Spike options |
-| `spike -d pk program.elf` | Run with interactive debugging |
-
-**Note:** Commands using host GCC are not equivalent to RISC-V cross compilation. Use the RISC-V cross compiler for RISC-V target code.
+| Parameter | Signed Integer | Unsigned Integer |
+|---|---|---|
+| Size | 64 bits | 64 bits |
+| Minimum Value | -9223372036854775808 | 0 |
+| Maximum Value | 9223372036854775807 | 18446744073709551615 |
+| Negative Numbers | Supported | Not supported |
+| printf Format | %lld | %llu |
+| Maximum Limit Macro | LLONG_MAX | ULLONG_MAX |
 
 ---
 
-# 7. Tools and Technologies Used
+# Day 1 Learning Outcomes
 
-| Tool / Technology | Application |
-|---|---|
-| C Programming | Writing source programs |
-| RISC-V ISA | Processor instruction architecture |
-| GNU GCC | Compilation |
-| GNU Objdump | Disassembly |
-| Spike Simulator | Processor instruction simulation |
-| Ubuntu Linux | Development environment |
-| Git and GitHub | Version control and documentation |
+After completing the Day 1 workshop, I gained an understanding of:
 
----
-
-# 8. Key Learning Outcomes
-
-After studying Day 1, I learned:
-
-1. Fundamentals of RISC-V architecture.
-2. The concept of Instruction Set Architecture.
-3. Differences between RV32 and RV64.
-4. RISC-V registers and instruction extensions.
-5. Software-to-hardware execution flow.
-6. Writing C programs using loops and arithmetic operations.
-7. Cross compilation using RISC-V GCC.
-8. Generating and analyzing assembly instructions.
-9. Using Objdump for disassembly.
-10. Understanding Spike simulation and debugging.
-11. 64-bit unsigned number representation.
-12. 64-bit signed number representation.
-13. Two's Complement representation.
-14. Differences between signed and unsigned arithmetic.
+- Fundamentals of the RISC-V Instruction Set Architecture.
+- The relationship between application software and processor hardware.
+- Compilation and execution of C programs using GCC.
+- Cross-compilation using the RISC-V GNU compiler toolchain.
+- Compiler optimization techniques.
+- Disassembly of RISC-V executables.
+- Spike simulation and instruction-level debugging.
+- Register operations and stack pointer manipulation.
+- Signed and unsigned integer representation.
+- Two's complement representation.
+- Typecasting and floating-point precision limitations.
+- Standard integer limits in C.
 
 ---
 
-# 9. Conclusion
+# Conclusion
 
-Day 1 provided an introduction to RISC-V Instruction Set Architecture and the GNU Compiler Toolchain.
+Day 1 of the RISC-V workshop provided a foundation in RISC-V architecture and the GNU software toolchain.
 
-I explored the relationship between software and hardware, learned the compilation and disassembly process, and studied the fundamentals of Spike simulation and debugging.
+The hands-on experiments helped me understand how a high-level C program is compiled into RISC-V machine instructions and executed using the Spike simulator.
 
-I also learned how signed and unsigned integers are represented using a 64-bit number system.
+Register-level debugging provided practical knowledge of instruction execution and stack operations.
 
-These concepts provide a foundation for further learning in Computer Architecture, RISC-V Assembly Programming, and Processor Design.
-
----
-
-# 10. Practical Work and Screenshots
-
-The following practical screenshots can be added after completing the corresponding laboratory exercises:
-
-- C program execution output.
-- RISC-V GCC compiler installation and version.
-- Compilation process.
-- Assembly code generation.
-- Objdump disassembly output.
-- Spike simulation.
-- Spike debugging and register inspection.
-- Signed and unsigned number program outputs.
+The signed and unsigned integer experiments demonstrated the importance of data types, integer representation, typecasting, and numerical precision in computer architecture.
 
 ---
-
-**Repository:** Chip-Design-RISC-V  
-**Documentation:** Day 1 – Introduction to RISC-V ISA and GNU Compiler Toolchain
-
-*This documentation is maintained as part of my RISC-V and Computer Architecture learning journey.*
