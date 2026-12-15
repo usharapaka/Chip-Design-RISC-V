@@ -48,6 +48,10 @@ ABI specifies:
 | Includes instructions such as ADD, SUB and LOAD | Defines argument registers, return registers and stack rules |
 | Connects software instructions with processor hardware | Allows compiled software components to interact |
 
+## Figure 1
+
+<img width="1658" height="835" alt="Screenshot 2026-12-15 224048" src="https://github.com/user-attachments/assets/d8e53186-9c61-492a-940d-be969096d345" />
+
 ## 2. Memory Allocation for Double Words
 
 A double word in a 64-bit RISC-V system contains 64 bits.
@@ -87,6 +91,10 @@ For a naturally aligned double-word access, the memory address should be divisib
 | SH | Store Halfword |
 | SW | Store Word |
 | SD | Store Double Word |
+
+## Figure 2
+
+<img width="1553" height="820" alt="Screenshot 2026-12-15 224134" src="https://github.com/user-attachments/assets/a0e04a5a-3409-4ca3-8fe9-695e987a56a5" />
 
 ## 3. Load, Add and Store Instructions With Example
 
@@ -133,6 +141,10 @@ sd t2, 16(a0)
 - `sd` stores the result back into memory.
 
 This example demonstrates memory access and arithmetic operations using RV64 instructions.
+
+## Figure 3
+
+<img width="1432" height="817" alt="Screenshot 2026-12-15 224246" src="https://github.com/user-attachments/assets/1b522f46-cc45-48dd-afb8-ad2c8100b61a" />
 
 ## 4. Concluding 32 Registers and Their Respective ABI Names
 
@@ -202,6 +214,8 @@ Each register has an ABI name and a specific purpose.
 The callee must preserve the values of callee-saved registers that it uses. The stack pointer must also follow the ABI alignment requirements.
 
 ---
+## Figure 4
+<img width="1376" height="818" alt="Screenshot 2026-12-15 224327" src="https://github.com/user-attachments/assets/b0e9e9df-1179-417d-b3db-5e286e704263" />
 
 # SK2 – Lab Work Using ABI Function Calls
 
@@ -239,6 +253,10 @@ int main()
 - `load(0x0, count + 1)` calls the assembly function with two arguments.
 - The returned result is stored in `result`.
 - `printf()` displays the final sum.
+
+## Figure 5
+
+<img width="1237" height="795" alt="Screenshot 2026-12-15 224412" src="https://github.com/user-attachments/assets/c96f186a-9885-44df-afd0-dab5bc30d58f" />
 
 ## 2. Assembly Program – `load.s`
 
@@ -335,7 +353,7 @@ Return to C Program
 Print the Result
 ```
 
-## Figure 1
+## Figure 6
 <img width="1917" height="1197" alt="Screenshot 2026-12-14 144605" src="https://github.com/user-attachments/assets/cc013ef8-47ab-46a5-8b09-ddf24ea7a765" />
 
 ## 4. Compile the C and Assembly Programs
@@ -400,7 +418,7 @@ Press `q` to exit the `less` viewer.
 
 ---
 
-## Figure 2
+## Figure 7
 <img width="1917" height="1198" alt="Screenshot 2026-12-14 144813" src="https://github.com/user-attachments/assets/f88c7329-4565-45d5-89fd-caf3508f76bc" />
 
 # SK3 – Basic Verification Flow Using Icarus Verilog
@@ -735,31 +753,31 @@ Sum of number from 1 to 2 is 3
 TRAP
 ```
 
-## Figure 3
+## Figure 8
 <img width="1917" height="1141" alt="Screenshot 2026-12-14 145335" src="https://github.com/user-attachments/assets/59981c77-24ee-4f0f-85a7-af7500553146" />
 
-## Figure 4
+## Figure 9
 <img width="1917" height="1138" alt="Screenshot 2026-12-14 145513" src="https://github.com/user-attachments/assets/f1f0f77d-74a0-448e-b45d-3f160bc02d0a" />
 
-## Figure 5
+## Figure 10
 <img width="1917" height="1141" alt="Screenshot 2026-12-14 145614" src="https://github.com/user-attachments/assets/ab234aaf-b875-4cee-9983-5978bf3565f1" />
 
-## Figure 6
+## Figure 11
 <img width="1917" height="1143" alt="Screenshot 2026-12-14 145850" src="https://github.com/user-attachments/assets/cc69c00f-f9ad-4738-a353-aa9c9067222c" />
 
-## Figure 7
+## Figure 12
 <img width="1917" height="1138" alt="Screenshot 2026-12-14 150002" src="https://github.com/user-attachments/assets/3ab2c5e4-d6d0-4b4d-a898-d08c51cc3ad3" />
 
-## Figure 8
+## Figure 13
 <img width="1917" height="1141" alt="Screenshot 2026-12-14 150148" src="https://github.com/user-attachments/assets/fd236fb9-664e-43d3-9690-55f1c762a8e9" />
 
-## Figure 9
+## Figure 14
 <img width="1917" height="1130" alt="Screenshot 2026-12-14 150249" src="https://github.com/user-attachments/assets/11fb697b-a02d-4df1-a660-1218dda73288" />
 
-## Figure 10
+## Figure 15
 <img width="1917" height="1140" alt="Screenshot 2026-12-14 150441" src="https://github.com/user-attachments/assets/e77029af-f5fe-41af-8d50-75e129026cb7" />
 
-## Figure 11
+## Figure 16
 <img width="1917" height="1128" alt="Screenshot 2026-12-14 150503" src="https://github.com/user-attachments/assets/e19b6f22-258f-4fde-beb8-6d72d04d5f58" />
 
 ### Observation
