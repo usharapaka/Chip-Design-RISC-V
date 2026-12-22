@@ -96,7 +96,8 @@ Hexadecimal Output = 1C0
 
 ## 8. Pipeline Diagram
 
-![Pipeline Diagram](diagram.png)
+<img width="1917" height="1140" alt="Screenshot 2026-12-22 221803" src="https://github.com/user-attachments/assets/692439f4-7517-4a05-afa9-d7a99ec864db" />
+
 
 ### Diagram Explanation
 
@@ -107,7 +108,7 @@ Hexadecimal Output = 1C0
 
 ## 9. Simulation Waveform
 
-![Simulation Waveform](waveform.png)
+<img width="1917" height="1143" alt="Screenshot 2026-12-22 221920" src="https://github.com/user-attachments/assets/e4526b9b-2d1b-457a-8efd-9e55f92f341f" />
 
 ### Waveform Explanation
 
