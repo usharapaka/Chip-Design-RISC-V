@@ -11,20 +11,6 @@ It contains theoretical concepts, practical lab exercises, programs, simulation 
 | Day 1 | Introduction to RISC-V ISA and GNU Compiler Toolchain | [Explore Day 1](./RV%20Day%201/) |
 | Day 2 | Introduction to ABI and Basic Verification Flow | [Explore Day 2](./RV%20Day%202/) |
 
-## Repository Contents
-
-```text
-Chip-Design-RISC-V/
-│
-├── RV Day 1/
-│   └── Day 1 documentation, concepts and lab exercises
-│
-├── RV Day 2/
-│   └── Day 2 documentation, concepts and lab exercises
-│
-└── README.md
-```
-
 ## Learning Progress
 
 ### RV Day 1 – Introduction to RISC-V ISA and GNU Compiler Toolchain
