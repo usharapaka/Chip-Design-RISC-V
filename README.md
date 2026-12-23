@@ -52,6 +52,28 @@ Chip-Design-RISC-V/
 
 [Go to Day 2 Documentation →](./RV%20Day%202/)
 
+
+---
+
+## Assignment 2 - Student-ID-Based Pipelined Arithmetic Using TL-Verilog
+
+### Overview
+
+Designed and simulated a two-stage pipelined arithmetic circuit using TL-Verilog in Makerchip IDE.
+
+- **Student ID:** 104D18
+- **Arithmetic Operation:** Y = (A + B + C) × D
+- **Pipeline Depth:** 2 Stages
+- **Valid Condition:** Accept input every clock cycle
+- **Expected Output:** 448
+- **Simulation Output:** 448 (0x1C0)
+
+### Assignment Documentation
+
+[View Complete Assignment 2](./TL-Verilog-Assignment-2/README.md)
+
+---
+
 ## Tools and Technologies
 
 - RISC-V GNU Compiler Toolchain
