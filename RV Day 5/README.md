@@ -106,10 +106,10 @@ The start signal generates the first valid pulse after reset.
 | 9 | 0 | 0 | 1 |
 
 #### Output
-### Diagram 
+#### Diagram 
 <img width="1917" height="1141" alt="Screenshot 2026-12-28 210620" src="https://github.com/user-attachments/assets/5843ed37-88bf-4556-ba41-e0ab24b28849" />
 
-### Waveform
+#### Waveform
 <img width="1917" height="1142" alt="Screenshot 2026-12-28 210643" src="https://github.com/user-attachments/assets/a616be90-1089-4444-814c-610fe7569918" />
 
 ---
@@ -159,10 +159,10 @@ $rf_wr_en = $valid && !$reset &&
 
 #### Output
 
-## Diagram
+#### Diagram
 <img width="1917" height="1140" alt="Screenshot 2026-12-28 211601" src="https://github.com/user-attachments/assets/ffeffa08-d850-46ab-83d1-671764936c37" />
 
-## Waveform 
+#### Waveform 
 <img width="1915" height="1142" alt="Screenshot 2026-12-28 211619" src="https://github.com/user-attachments/assets/1eefcfb5-d54a-4343-a6dc-4f192e48ad87" />
 
 ---
@@ -273,7 +273,7 @@ The multiplexer selects the previous ALU result whenever a register dependency i
 
 #### Output
 
-### Waveform 
+#### Waveform 
 <img width="1916" height="1143" alt="Screenshot 2026-12-28 212340" src="https://github.com/user-attachments/assets/8aa85f12-9f94-4859-8e82-8cd76fa7433b" />
 
 ---
@@ -328,10 +328,10 @@ The fixed three-cycle validity pattern is replaced with branch-based validity.
 | Branch Target Instruction | Valid |
 
 #### Output
-## Diagram
+#### Diagram
 <img width="1912" height="1141" alt="Screenshot 2026-12-28 212904" src="https://github.com/user-attachments/assets/f2ebca33-5d8b-4247-9075-e792bd9807a2" />
 
-## Waveform
+#### Waveform
 <img width="1917" height="1137" alt="Screenshot 2026-12-28 212931" src="https://github.com/user-attachments/assets/a9e7e549-47d5-4558-9001-b90eec0c3fa4" />
 
 ---
@@ -439,10 +439,10 @@ $is_and  = $dec_bits == 11'b0_111_0110011;
 The simplified decoder does not implement illegal instruction detection.
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1140" alt="Screenshot 2026-12-28 213327" src="https://github.com/user-attachments/assets/4a75b354-dbb0-40f7-aa98-f674ad727a1d" />
 
-### Waveform
+#### Waveform
 <img width="1917" height="1142" alt="Screenshot 2026-12-28 213346" src="https://github.com/user-attachments/assets/fc7798f6-9c0d-41ca-8929-44f8effe8775" />
 
 ---
@@ -537,10 +537,10 @@ $result[31:0] =
 | JAL/JALR | Generate return address |
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1142" alt="Screenshot 2026-12-28 213818" src="https://github.com/user-attachments/assets/71ab7cfb-3299-4527-a3a0-64c2acf2e012" />
 
-### Waveform 
+#### Waveform 
 <img width="1917" height="1145" alt="Screenshot 2026-12-28 213835" src="https://github.com/user-attachments/assets/d7f98071-79dc-426b-8be9-0912a3b7533b" />
 
 ---
@@ -586,9 +586,9 @@ $valid_load = $valid && $is_load;
 After a valid load instruction, the Program Counter returns to the instruction following the load.
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1140" alt="Screenshot 2026-12-28 214247" src="https://github.com/user-attachments/assets/f0faf705-f750-4339-af92-319f3ce7efaa" />
-### Waveform
+#### Waveform
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 214301" src="https://github.com/user-attachments/assets/009f071d-37bb-48fd-907c-48ebd9094b19" />
 
 ---
@@ -680,9 +680,9 @@ Temporary data is used to test load write-back before integrating actual data me
 | x18 | 123 |
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 214617" src="https://github.com/user-attachments/assets/41a02bcf-00d9-4bf6-924e-11193882215b" />
-### Waveform
+#### Waveform
 <img width="1917" height="1141" alt="Screenshot 2026-12-28 214637" src="https://github.com/user-attachments/assets/46ef42bd-fc7b-4bea-ae38-f9d371c4ff7a" />
 
 ---
@@ -841,9 +841,9 @@ Register x15
 | Simulation Status | PASS |
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 215005" src="https://github.com/user-attachments/assets/151ee0e4-fcbb-4c16-b272-497bee4c2c89" />
-### Waveform
+#### Waveform
 <img width="1916" height="1142" alt="Screenshot 2026-12-28 215021" src="https://github.com/user-attachments/assets/20ee63cd-b417-4c72-9dde-60b55320eac2" />
 
 ---
@@ -966,9 +966,10 @@ The ADDI instructions targeting x21 are expected to be skipped because of jump r
 | x24 | 99 | Jump destination test |
 
 #### Output
-### Diagram
+#### Diagram
 <img width="1917" height="1143" alt="Screenshot 2026-12-28 215513" src="https://github.com/user-attachments/assets/7f798acd-a16a-4474-a357-0133d15edcff" />
-### Waveform
+
+#### Waveform
 <img width="1917" height="1143" alt="Screenshot 2026-12-28 215529" src="https://github.com/user-attachments/assets/da957747-bd2c-461f-a120-4078d56cf76f" />
 
 ---
