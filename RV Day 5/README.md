@@ -588,6 +588,7 @@ After a valid load instruction, the Program Counter returns to the instruction f
 #### Output
 #### Diagram
 <img width="1917" height="1140" alt="Screenshot 2026-12-28 214247" src="https://github.com/user-attachments/assets/f0faf705-f750-4339-af92-319f3ce7efaa" />
+
 #### Waveform
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 214301" src="https://github.com/user-attachments/assets/009f071d-37bb-48fd-907c-48ebd9094b19" />
 
@@ -682,6 +683,7 @@ Temporary data is used to test load write-back before integrating actual data me
 #### Output
 #### Diagram
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 214617" src="https://github.com/user-attachments/assets/41a02bcf-00d9-4bf6-924e-11193882215b" />
+
 #### Waveform
 <img width="1917" height="1141" alt="Screenshot 2026-12-28 214637" src="https://github.com/user-attachments/assets/46ef42bd-fc7b-4bea-ae38-f9d371c4ff7a" />
 
@@ -843,6 +845,7 @@ Register x15
 #### Output
 #### Diagram
 <img width="1917" height="1136" alt="Screenshot 2026-12-28 215005" src="https://github.com/user-attachments/assets/151ee0e4-fcbb-4c16-b272-497bee4c2c89" />
+
 #### Waveform
 <img width="1916" height="1142" alt="Screenshot 2026-12-28 215021" src="https://github.com/user-attachments/assets/20ee63cd-b417-4c72-9dde-60b55320eac2" />
 
