@@ -142,7 +142,11 @@ During reset, the PC is initialized to zero.
 
 #### Output
 
-<!-- Add Next PC diagram and waveform screenshot here -->
+#### Diagram
+<img width="1916" height="1138" alt="Screenshot 2026-12-27 130225" src="https://github.com/user-attachments/assets/8dd5f321-9219-4872-b715-aee58cf012c2" />
+
+#### Waveform
+<img width="1916" height="1142" alt="Screenshot 2026-12-27 130247" src="https://github.com/user-attachments/assets/ab36e346-e6ff-4cf9-9839-00d98940de49" />
 
 ### RV_D4SK2_L2_Lab For Instruction Fetch Logic
 
@@ -197,7 +201,14 @@ In the self-contained M5 implementation, instruction memory is implemented direc
 
 #### Output
 
-<!-- Add Instruction Fetch diagram and waveform screenshot here -->
+#### Diagram 
+<img width="1917" height="1145" alt="Screenshot 2026-12-27 155322" src="https://github.com/user-attachments/assets/5e2c7ca6-87ce-4719-868b-f22e1b0de1fc" />
+
+#### Waveform
+<img width="1917" height="1142" alt="Screenshot 2026-12-27 155333" src="https://github.com/user-attachments/assets/df29f1c3-e328-4323-ab73-93a7e25987b8" />
+
+#### Viz
+<img width="1917" height="1138" alt="Screenshot 2026-12-27 155248" src="https://github.com/user-attachments/assets/d2253e4b-6237-4199-a594-3d6ecac20c47" />
 
 ### RV_D4SK2_L3_Lab For RV Instruction Types IRSBJU Decode Logic
 
@@ -236,8 +247,11 @@ $is_u_instr = $instr[6:2] ==? 5'b0x101;
 ```
 
 #### Output
+#### Diagram
+<img width="1917" height="1141" alt="Screenshot 2026-12-27 213057" src="https://github.com/user-attachments/assets/e89b5337-03d9-46c4-9fba-88faea3579db" />
 
-<!-- Add Instruction Types Decode screenshot here -->
+#### Waveform
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 213114" src="https://github.com/user-attachments/assets/180e9f94-8168-4c73-ad9e-ce987a471d96" />
 
 ### RV_D4SK2_L4_Lab For Instruction Immediate Decode Logic For RV-ISBUJ
 
@@ -282,8 +296,11 @@ $imm[31:0] =
 | R-Type | No immediate |
 
 #### Output
+#### Diagram
+<img width="1917" height="1142" alt="Screenshot 2026-12-27 213924" src="https://github.com/user-attachments/assets/4792966c-ad11-41a3-be49-355cbee31c98" />
 
-<!-- Add Immediate Decode diagram and waveform screenshot here -->
+#### Waveform
+<img width="1917" height="1136" alt="Screenshot 2026-12-27 213940" src="https://github.com/user-attachments/assets/7eb67625-caea-4f32-80f5-9f538e96b0b6" />
 
 ### RV_D4SK2_L5_Lab To Decode Other Fields of Instructions For RV-ISBUJ
 
@@ -317,8 +334,11 @@ $opcode[6:0] = $instr[6:0];
 ```
 
 #### Output
+#### Diagram
+<img width="1917" height="1143" alt="Screenshot 2026-12-27 214206" src="https://github.com/user-attachments/assets/5ac101fc-71c2-42be-b3e8-7217c370b907" />
 
-<!-- Add Instruction Field Decode screenshot here -->
+#### Waveform
+<img width="1917" height="1136" alt="Screenshot 2026-12-27 214226" src="https://github.com/user-attachments/assets/102bb743-853b-483b-9c60-5ffc73803dc1" />
 
 ### RV_D4SK2_L6_Lab To Decode Instruction Field Based on Instr Type RV-ISBUJ
 
@@ -483,8 +503,11 @@ During the lab reset, registers are initialized to their index values for easy s
 | x31 | 31 |
 
 #### Output
+#### Diagram
+<img width="1917" height="1185" alt="Screenshot 2026-12-27 215533" src="https://github.com/user-attachments/assets/02ea3bc7-6621-49ec-a9b9-577927c7e7c7" />
 
-<!-- Add Register File Read Part-1 screenshot here -->
+#### Waveform
+<img width="1917" height="1137" alt="Screenshot 2026-12-27 215604" src="https://github.com/user-attachments/assets/dbb46c44-83a5-4c0b-a060-79ef62520f2f" />
 
 ### RV_D4SK3_L2_Lab For Register File Read Part-2
 
@@ -501,8 +524,11 @@ $src2_value[31:0] = $rf_rd_data2;
 The ALU uses these source values to perform arithmetic and comparison operations.
 
 #### Output
+#### Diagram
+<img width="1917" height="1141" alt="Screenshot 2026-12-27 220411" src="https://github.com/user-attachments/assets/35fb7581-597c-46c2-83c2-1c470032a83d" />
 
-<!-- Add Register File Read Part-2 screenshot here -->
+#### Waveform
+<img width="1915" height="1140" alt="Screenshot 2026-12-27 220433" src="https://github.com/user-attachments/assets/873cf798-63a9-4923-bee4-14966fe7dc4d" />
 
 ### RV_D4SK3_L3_Lab For ALU Operations For ADD/ADDI
 
@@ -537,8 +563,11 @@ $result[31:0] =
 | ADDI | 5 + 10 | 15 |
 
 #### Output
+#### Diagram
+<img width="1917" height="1141" alt="Screenshot 2026-12-27 220630" src="https://github.com/user-attachments/assets/5b6eefb6-726c-43af-8af4-be511b19aa7b" />
 
-<!-- Add ALU Operations diagram and waveform screenshot here -->
+#### Waveform
+<img width="1917" height="1143" alt="Screenshot 2026-12-27 220642" src="https://github.com/user-attachments/assets/e4d1e42d-0810-4d6a-9c20-2a92f472c428" />
 
 ### RV_D4SK3_L4_Lab For Register File Write
 
@@ -569,8 +598,11 @@ $rf_wr_data[31:0] = $result;
 | rf_wr_data | Data written into register |
 
 #### Output
+#### Diagram
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 220834" src="https://github.com/user-attachments/assets/999d4147-cfb0-4f5e-86ba-3802e7de30d7" />
 
-<!-- Add Register File Write screenshot here -->
+#### Waveform
+<img width="1917" height="1145" alt="Screenshot 2026-12-27 220847" src="https://github.com/user-attachments/assets/b6c227b7-8703-4314-adca-567fadf872f9" />
 
 ### RV_D4SK3_L5_Concept of Array And Register File Details
 
@@ -604,10 +636,6 @@ The following hierarchy is placed inside the `cpu` pipeline at the same hierarch
 - Number of read ports: 2
 - Number of write ports: 1
 - Register x0 always contains zero
-
-#### Output
-
-<!-- Add Register File Array screenshot here -->
 
 ### RV_D4SK3_L6_Lab For Implementing Branch Instructions
 
@@ -656,8 +684,11 @@ $taken_br =
 When the branch condition is satisfied, the branch taken signal becomes 1. Otherwise, it becomes 0.
 
 #### Output
+#### Diagram
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 221120" src="https://github.com/user-attachments/assets/970bf50b-4465-4786-89e1-328195756fe3" />
 
-<!-- Add Branch Instructions screenshot here -->
+#### Waveform
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 221136" src="https://github.com/user-attachments/assets/fa3c3125-edcc-43bf-8674-3a719041ffd2" />
 
 ### RV_D4SK3_L7_Lab For Completing Branch Instruction Implementation
 
@@ -692,10 +723,6 @@ The Program Counter is updated based on the branch decision.
 | Reset | 0 |
 | Branch Taken | PC + Immediate |
 | Branch Not Taken | PC + 4 |
-
-#### Output
-
-<!-- Add Complete Branch Implementation screenshot here -->
 
 ### RV_D4SK3_L8_Lab To Create Simple Testbench
 
@@ -764,17 +791,12 @@ Replace the previous simulation pass condition with the following logic inside s
 | Hexadecimal Result | 0000002D |
 | Simulation Status | PASS |
 
-#### Final CPU Diagram
+#### Output 
+#### Diagram
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 221352" src="https://github.com/user-attachments/assets/2105f240-cc20-407c-913b-201c69258acc" />
 
-<!-- Add complete RISC-V CPU diagram screenshot here -->
-
-#### Final Waveform
-
-<!-- Add final CPU waveform screenshot here -->
-
-#### Testbench Output
-
-<!-- Add simulation PASSED log screenshot here -->
+#### Waveform
+<img width="1917" height="1136" alt="Screenshot 2026-12-27 221401" src="https://github.com/user-attachments/assets/85f8cb91-b179-4160-bd85-fc75d1d9ea4a" />
 
 ---
 
