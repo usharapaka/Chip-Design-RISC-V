@@ -79,6 +79,12 @@ The following TL-Verilog template is used for the labs.
 \SV
    endmodule
 ```
+#### Output
+#### Diagram 
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 121033" src="https://github.com/user-attachments/assets/67bf8915-59d3-4925-9d36-55dd6a20343c" />
+
+#### Diagram
+<img width="1917" height="1137" alt="Screenshot 2026-12-27 121539" src="https://github.com/user-attachments/assets/028db278-7f08-4a5d-8768-24823899395a" />
 
 ### RV_D4SK1_L3_Starting Point Code for RISC-V Labs Part-2
 
@@ -100,8 +106,14 @@ The original workshop provides M4 macros for instruction memory, register files 
 The M5 implementation used in these labs implements the required logic directly to avoid external M4 library dependencies.
 
 #### Output
+#### Diagram
+<img width="1917" height="1138" alt="Screenshot 2026-12-27 122600" src="https://github.com/user-attachments/assets/d60e3689-74a2-406e-8882-444e4a3ba7c7" />
 
-<!-- Add starting-point Makerchip screenshot here -->
+#### Waveform
+<img width="1917" height="1145" alt="Screenshot 2026-12-27 122950" src="https://github.com/user-attachments/assets/95a4ac94-7896-415c-95b9-b7a1645a78d7" />
+
+#### Viz
+<img width="1905" height="1147" alt="Screenshot 2026-12-27 122702" src="https://github.com/user-attachments/assets/2d04294e-b113-4c5f-b2af-fea209d0aa17" />
 
 ---
 
@@ -248,10 +260,10 @@ $is_u_instr = $instr[6:2] ==? 5'b0x101;
 
 #### Output
 #### Diagram
-<img width="1917" height="1141" alt="Screenshot 2026-12-27 213057" src="https://github.com/user-attachments/assets/e89b5337-03d9-46c4-9fba-88faea3579db" />
+<img width="1917" height="1141" alt="Screenshot 2026-12-27 213057" src="https://github.com/user-attachments/assets/20f0379c-615d-44a9-8d92-413bb3fb5869" />
 
 #### Waveform
-<img width="1917" height="1140" alt="Screenshot 2026-12-27 213114" src="https://github.com/user-attachments/assets/180e9f94-8168-4c73-ad9e-ce987a471d96" />
+<img width="1917" height="1140" alt="Screenshot 2026-12-27 213114" src="https://github.com/user-attachments/assets/75b2c8cc-4c35-4d2a-87b8-1080eb5ac91e" />
 
 ### RV_D4SK2_L4_Lab For Instruction Immediate Decode Logic For RV-ISBUJ
 
@@ -297,10 +309,10 @@ $imm[31:0] =
 
 #### Output
 #### Diagram
-<img width="1917" height="1142" alt="Screenshot 2026-12-27 213924" src="https://github.com/user-attachments/assets/4792966c-ad11-41a3-be49-355cbee31c98" />
+<img width="1917" height="1142" alt="Screenshot 2026-12-27 213924" src="https://github.com/user-attachments/assets/8456a67c-5539-42eb-a7c2-e38d2f0bc21c" />
 
 #### Waveform
-<img width="1917" height="1136" alt="Screenshot 2026-12-27 213940" src="https://github.com/user-attachments/assets/7eb67625-caea-4f32-80f5-9f538e96b0b6" />
+<img width="1917" height="1136" alt="Screenshot 2026-12-27 213940" src="https://github.com/user-attachments/assets/8dc1c294-a33f-443c-9be9-b12021d44d55" />
 
 ### RV_D4SK2_L5_Lab To Decode Other Fields of Instructions For RV-ISBUJ
 
@@ -335,10 +347,10 @@ $opcode[6:0] = $instr[6:0];
 
 #### Output
 #### Diagram
-<img width="1917" height="1143" alt="Screenshot 2026-12-27 214206" src="https://github.com/user-attachments/assets/5ac101fc-71c2-42be-b3e8-7217c370b907" />
+<img width="1917" height="1143" alt="Screenshot 2026-12-27 214206" src="https://github.com/user-attachments/assets/07db6d88-0522-4d3d-8f3e-3b0862437cc9" />
 
 #### Waveform
-<img width="1917" height="1136" alt="Screenshot 2026-12-27 214226" src="https://github.com/user-attachments/assets/102bb743-853b-483b-9c60-5ffc73803dc1" />
+<img width="1917" height="1136" alt="Screenshot 2026-12-27 214226" src="https://github.com/user-attachments/assets/86a3139d-4f76-4ead-98df-6af6e2894f32" />
 
 ### RV_D4SK2_L6_Lab To Decode Instruction Field Based on Instr Type RV-ISBUJ
 
@@ -393,8 +405,11 @@ $opcode[6:0] = $instr[6:0];
 | opcode | Yes | Yes | Yes | Yes | Yes | Yes |
 
 #### Output
+#### Diagram
+<img width="1877" height="1141" alt="Screenshot 2026-12-27 214533" src="https://github.com/user-attachments/assets/ba4c5c11-b3f5-46b6-b369-b4d604001157" />
 
-<!-- Add Instruction Field Validity screenshot here -->
+#### Waveform
+<img width="1917" height="1137" alt="Screenshot 2026-12-27 214642" src="https://github.com/user-attachments/assets/92cdf745-7929-463c-8cab-fcea360c7a23" />
 
 ### RV_D4SK2_L7_Lab To Decode Individual Instruction
 
@@ -444,8 +459,11 @@ $is_addi = $dec_bits ==? 11'bx_000_0010011;
 | ADDI | 000 | 0010011 |
 
 #### Output
+#### Diagram 
+<img width="1910" height="1140" alt="Screenshot 2026-12-27 214930" src="https://github.com/user-attachments/assets/b89793dd-b63a-4d1b-a07a-2d3447ef1d69" />
 
-<!-- Add Individual Instruction Decode screenshot here -->
+#### Waveform
+<img width="1911" height="1141" alt="Screenshot 2026-12-27 214950" src="https://github.com/user-attachments/assets/de207afc-8219-4e76-8640-a482f8f81f04" />
 
 ---
 
