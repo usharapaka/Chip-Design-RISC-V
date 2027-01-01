@@ -59,8 +59,11 @@ $xnor_out = !($in1 ^ $in2);
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
 #### Output
+#### Diagram
+<img width="1917" height="1137" alt="Screenshot 2026-12-26 193807" src="https://github.com/user-attachments/assets/e48aac3d-5b47-4e0b-9450-ca14b8bfae44" />
 
-<!-- Add Logic Gates Makerchip screenshot here -->
+#### Waveform
+<img width="1917" height="1141" alt="Screenshot 2026-12-26 193821" src="https://github.com/user-attachments/assets/43cdd120-966c-4c2d-b589-c319ef5a8b9b" />
 
 ### RV_D3SK1_L2_Basic Mux Implementation And Introduction To Makerchip
 
@@ -86,8 +89,11 @@ $out[7:0] = $sel ? $in1[7:0] : $in2[7:0];
 | 1 | Input 1 |
 
 #### Output
+#### Diagram
+<img width="1917" height="1146" alt="Screenshot 2026-12-26 200700" src="https://github.com/user-attachments/assets/4b3a80f7-4f90-494b-b825-502be0ec840c" />
 
-<!-- Add MUX diagram and waveform screenshot here -->
+#### Waveform
+<img width="1917" height="1142" alt="Screenshot 2026-12-26 200713" src="https://github.com/user-attachments/assets/dbe0bf94-304f-434a-ae88-bc71ea9b8186" />
 
 ### RV_D3SK1_L3_Labs For Combinational Logic
 
@@ -102,8 +108,8 @@ $out[4:0] = $in1[3:0] + $in2[3:0];
 Two 4-bit inputs produce a 5-bit addition output, including the carry bit.
 
 #### Output
-
-<!-- Add Vectors lab screenshot here -->
+#### Waveform
+<img width="1916" height="1136" alt="Screenshot 2026-12-26 194000" src="https://github.com/user-attachments/assets/743f3d5f-7522-40cf-92a1-f7562b351d02" />
 
 #### Lab: Combinational Calculator
 
@@ -134,8 +140,11 @@ $out[31:0] = ($op[1:0] == 2'b00) ? $sum :
 | 11 | Division |
 
 #### Output
+#### Daigram
+<img width="1917" height="1142" alt="Screenshot 2026-12-26 201019" src="https://github.com/user-attachments/assets/b2d66c77-9dec-4c66-b636-873eb1586fbb" />
 
-<!-- Add Combinational Calculator screenshot here -->
+#### Waveform
+<img width="1917" height="1145" alt="Screenshot 2026-12-26 200911" src="https://github.com/user-attachments/assets/e20bd5fa-58d5-4298-b3be-85d348d335e0" />
 
 ---
 
@@ -160,8 +169,11 @@ $cnt[31:0] = $reset ? 0 : (>>1$cnt + 1);
 0, 1, 2, 3, 4, 5, 6, 7, ...
 
 #### Output
+#### Diagram
+<img width="1916" height="1138" alt="Screenshot 2026-12-26 201641" src="https://github.com/user-attachments/assets/f4cb56c5-05cc-4798-98a4-4045f380e185" />
 
-<!-- Add Counter lab screenshot here -->
+#### Waveform
+<img width="1916" height="1135" alt="Screenshot 2026-12-26 201654" src="https://github.com/user-attachments/assets/1b14ddb6-cd75-4d92-ab5b-e17f7ae267ff" />
 
 ### RV_D3SK2_L2_Sequential Calculator Lab
 
@@ -188,8 +200,11 @@ $out[31:0] = $reset ? 32'b0 :
 The output is initialized to zero during reset.
 
 #### Output
+#### Daigram
+<img width="1916" height="1130" alt="Screenshot 2026-12-26 202000" src="https://github.com/user-attachments/assets/46650fa1-8a70-4eac-883b-8489159f2281" />
 
-<!-- Add Sequential Calculator screenshot here -->
+#### Waveform
+<img width="1916" height="1138" alt="Screenshot 2026-12-26 202011" src="https://github.com/user-attachments/assets/508c3fd4-ac9d-4029-aa0e-4ec7f1c9b19b" />
 
 ---
 
@@ -241,8 +256,11 @@ This lab combines different error conditions across multiple pipeline stages usi
 | @6 | Previous error OR division by zero |
 
 #### Output
+#### Diagram
+<img width="1916" height="1140" alt="Screenshot 2026-12-26 203414" src="https://github.com/user-attachments/assets/464cd484-9fda-48b0-abb8-556c401e82fe" />
 
-<!-- Add Error Conditions Pipeline screenshot here -->
+#### Waveform
+<img width="1917" height="1145" alt="Screenshot 2026-12-26 203425" src="https://github.com/user-attachments/assets/a0d8bfde-a8ad-470a-9fe7-7f97d4319bed" />
 
 ### RV_D3SK3_L4_Lab On 2-Cycle Calculator
 
@@ -272,8 +290,11 @@ The counter and calculator are placed inside the `calc` pipeline at stage `@1`.
 ```
 
 #### Output
+#### Diagram
+<img width="1916" height="1143" alt="Screenshot 2026-12-26 204114" src="https://github.com/user-attachments/assets/fdf821ed-f749-4db9-b9fd-09649d631abe" />
 
-<!-- Add Counter and Calculator Pipeline screenshot here -->
+#### Waveform
+<img width="1917" height="1140" alt="Screenshot 2026-12-26 204130" src="https://github.com/user-attachments/assets/efe9dcbc-d66e-4ad3-8ddc-3a9c9ac1a2d8" />
 
 #### Lab: 2-Cycle Calculator
 
@@ -303,8 +324,11 @@ The arithmetic operations and output selection are divided into two pipeline sta
 ```
 
 #### Output
+#### Diagram
+<img width="1917" height="1142" alt="Screenshot 2026-12-26 204326" src="https://github.com/user-attachments/assets/e48a97de-18b8-465e-a27b-b863da031b38" />
 
-<!-- Add 2-Cycle Calculator screenshot here -->
+#### Waveform
+<img width="1912" height="1131" alt="Screenshot 2026-12-26 204343" src="https://github.com/user-attachments/assets/5cd931a5-4dd4-4c20-82eb-ce6a06716fd6" />
 
 ---
 
@@ -357,8 +381,11 @@ The square-root function is provided through the `sqrt32.v` library in the works
 | @3 | Calculate square root |
 
 #### Output
+#### Diagram
+<img width="1916" height="1195" alt="Screenshot 2026-12-26 212043" src="https://github.com/user-attachments/assets/d0c62b80-ae09-4ad9-944d-733b70ed6a0f" />
 
-<!-- Add Pythagorean Calculator screenshot here -->
+#### Waveform
+<img width="1917" height="1198" alt="Screenshot 2026-12-26 212054" src="https://github.com/user-attachments/assets/e661af94-8a13-4f2a-baa5-6728d0f78831" />
 
 ### RV_D3SK4_L3_Lab To Compute Total Distance
 
@@ -390,8 +417,11 @@ This lab calculates the total distance by accumulating valid distance values.
 The total distance is updated only when the validity signal is active. Otherwise, the previous distance is retained.
 
 #### Output
+#### Diagram
+<img width="1917" height="1141" alt="Screenshot 2026-12-26 212327" src="https://github.com/user-attachments/assets/48d34b42-1bfc-437d-a96c-bc72c808a30d" />
 
-<!-- Add Total Distance Calculator screenshot here -->
+#### Waveform
+<img width="1917" height="1143" alt="Screenshot 2026-12-26 212339" src="https://github.com/user-attachments/assets/377aa598-26ea-402d-96ab-57cb676d2523" />
 
 ### RV_D3SK4_L4_Lab On 2-Cycle Calculator With Validity
 
@@ -424,8 +454,11 @@ This lab uses a validity condition instead of forcing the calculator output to z
 ```
 
 #### Output
+#### Diagram
+<img width="1917" height="1142" alt="Screenshot 2026-12-26 212542" src="https://github.com/user-attachments/assets/a03b14e6-9b78-4f15-ac64-041dd8def49f" />
 
-<!-- Add 2-Cycle Calculator with Validity screenshot here -->
+#### Waveform
+<img width="1917" height="1145" alt="Screenshot 2026-12-26 212555" src="https://github.com/user-attachments/assets/753964ba-f717-4f5d-8255-d755ac85a3a6" />
 
 ### RV_D3SK4_L5_Calculator Single Value Memory Lab
 
@@ -479,8 +512,11 @@ The operation selector is extended from 2 bits to 3 bits to support memory opera
 | 111 | Retain Previous Result |
 
 #### Output
+#### Diagram
+<img width="1917" height="1142" alt="Screenshot 2026-12-26 212755" src="https://github.com/user-attachments/assets/b5f17c22-a0a8-4333-b0f7-ec6951ea3ad4" />
 
-<!-- Add Single Value Memory Calculator screenshot here -->
+#### Waveform
+<img width="1915" height="1140" alt="Screenshot 2026-12-26 212807" src="https://github.com/user-attachments/assets/69babc24-889a-47b9-ab03-ddde13df4f75" />
 
 ---
 
@@ -491,6 +527,78 @@ The operation selector is extended from 2 bits to 3 bits to support memory opera
 Hierarchy allows a complex digital design to be divided into smaller and reusable components.
 
 It improves code readability, modularity and scalability.
+
+#### Lab: Hierarchy
+
+Hierarchy in TL-Verilog allows complex digital circuits to be divided into smaller, reusable components. It improves code readability, modularity and scalability.
+
+In this lab, a hierarchical Pythagorean calculator is designed using Makerchip IDE.
+
+#### Objective
+
+To implement hierarchical design using two coordinate inputs and calculate the distance using the Pythagorean theorem.
+
+**Formula:**
+
+C = √(A² + B²)
+
+#### TL-Verilog Code
+
+```verilog
+\m5_TLV_version 1d: tl-x.org
+\m5
+\SV
+   m5_makerchip_module
+   `include "sqrt32.v"
+\TLV
+   |calc
+      /coord[1:0]
+         @1
+            $sq[9:0] = $value[3:0] ** 2;
+
+      @2
+         $cc_sq[10:0] = /coord[0]$sq + /coord[1]$sq;
+
+      @3
+         $cc[4:0] = sqrt($cc_sq);
+
+   *passed = *cyc_cnt > 40;
+   *failed = 1'b0;
+\SV
+   endmodule
+```
+
+#### Pipeline Stages
+
+| Stage | Operation |
+|---|---|
+| /coord[1:0] | Creates two hierarchical coordinate instances |
+| @1 | Calculates the square of each input |
+| @2 | Adds the squared values |
+| @3 | Calculates the square root |
+
+#### Expected Output
+
+| Input A | Input B | Output C |
+|---|---|---|
+| 3 | 4 | 5 |
+| 6 | 8 | 10 |
+| 5 | 12 | 13 |
+| 8 | 15 | 17 |
+
+#### Advantages of Hierarchy
+
+- Reduces code repetition.
+- Improves code readability.
+- Supports reusable components.
+- Simplifies complex circuit design.
+- Supports scalable hardware architecture.
+
+#### Diagram
+<img width="1917" height="1092" alt="Screenshot 2027-01-01 192446" src="https://github.com/user-attachments/assets/8b2f3b43-c466-45f8-8a5d-29b935ce877c" />
+
+#### Waveform
+<img width="1917" height="1087" alt="Screenshot 2027-01-01 192502" src="https://github.com/user-attachments/assets/8016e2a1-cf33-431a-b2d3-3a94321d505c" />
 
 ### RV_D3SK5_L2_Day3_Closer
 
