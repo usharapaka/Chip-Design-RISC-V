@@ -38,8 +38,67 @@ It contains theoretical concepts, practical lab exercises, programs, simulation 
 
 [Go to Day 2 Documentation →](./RV%20Day%202/)
 
+### RV Day 3 – Digital Logic with TL-Verilog and Makerchip
+
+- Introduction to TL-Verilog and Makerchip IDE
+- Combinational Logic and Basic Logic Gates
+- Multiplexer and Vector Implementation
+- Combinational Calculator
+- Sequential Logic and Counter Design
+- Sequential Calculator
+- Pipelined Logic and Retiming
+- Error Conditions in Computation Pipeline
+- 2-Cycle Calculator
+- Validity and Valid When Conditions
+- Pythagorean Calculator and Total Distance
+- Calculator with Single-Value Memory
+- Hierarchical Design in TL-Verilog
+
+[Go to Day 3 Documentation →](./RV%20Day%203)
+
+### RV Day 4 – Basic RISC-V CPU Micro-architecture
+
+- Single-Cycle RISC-V CPU Micro-architecture
+- Program Counter (PC) Implementation
+- Instruction Fetch Logic
+- RISC-V Instruction Types Decode
+- Instruction Immediate Decode
+- Instruction Field Decode and Validity
+- Individual Instruction Decoding
+- Register File Read Operations
+- ALU Operations for ADD and ADDI
+- Register File Write Operations
+- Register File Arrays and Hierarchy
+- Branch Instruction Implementation
+- Branch Target Address Calculation
+- Simple Testbench and CPU Verification
+
+[Go to Day 4 Documentation →](./RV%20Day%204)
+
+### RV Day 5 – Complete Pipelined RISC-V CPU Micro-architecture
+
+- Introduction to Pipeline Hazards
+- Control Flow and Read After Write Hazards
+- 3-Cycle Valid Signal Implementation
+- 3-Cycle RISC-V CPU Design
+- Distribution of Logic Across Pipeline Stages
+- Register File Bypass and Data Forwarding
+- Branch Hazard Handling
+- Complete Instruction Decoding
+- Complete ALU Implementation
+- Load Instruction Redirection
+- Delayed Load Data Write-Back
+- Data Memory Integration
+- Load and Store Instructions
+- JAL and JALR Jump Instructions
+- Final Pipelined CPU Design and Verification
+
+[Go to Day 5 Documentation →](./RV%20Day%205)
 
 ---
+
+---
+
 
 ## Assignment 2 - Student-ID-Based Pipelined Arithmetic Using TL-Verilog
 
