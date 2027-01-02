@@ -8,8 +8,11 @@ It contains theoretical concepts, practical lab exercises, programs, simulation 
 
 | Day | Topic | Documentation |
 |---|---|---|
-| Day 1 | Introduction to RISC-V ISA and GNU Compiler Toolchain | [Explore Day 1](./RV%20Day%201/) |
-| Day 2 | Introduction to ABI and Basic Verification Flow | [Explore Day 2](./RV%20Day%202/) |
+| Day 1 | Introduction to RISC-V ISA and GNU Compiler Toolchain | [Explore Day 1](./RV%20Day%201) |
+| Day 2 | Introduction to ABI and Basic Verification Flow | [Explore Day 2](./RV%20Day%202) |
+| Day 3 | Digital Logic with TL-Verilog and Makerchip | [Explore Day 3](./RV%20Day%203) |
+| Day 4 | Basic RISC-V CPU Micro-architecture | [Explore Day 4](./RV%20Day%204) |
+| Day 5 | Complete Pipelined RISC-V CPU Micro-architecture | [Explore Day 5](./RV%20Day%205) |
 
 ## Learning Progress
 
